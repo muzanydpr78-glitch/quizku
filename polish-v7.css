@@ -423,3 +423,36 @@ dialog.qz-action-sheet::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
  .public-top .brand{gap:5px;min-width:0}
  .public-top .brand-mark{flex:none}
 }
+
+/* Tahap 8 Revisi V3 — account dialogs must size to their content.
+   The shared qz-modal height:auto plus fixed inset:0 stretches on desktop.
+   Override only these two dialogs; retain header/body/footer flex and exit motion. */
+dialog#account-dialog.qz-modal,
+dialog#own-password-dialog.qz-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  min-height: 0;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+/* Scroll only the content when the viewport or on-screen keyboard is short. */
+dialog#account-dialog.qz-modal > .qz-modal-body,
+dialog#own-password-dialog.qz-modal > .qz-dialog-form > .qz-modal-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 639px) {
+  dialog#account-dialog.qz-modal,
+  dialog#own-password-dialog.qz-modal {
+    inset: auto 0 0;
+    margin: 0;
+    max-height: calc(100vh - 10px);
+    max-height: calc(100dvh - 10px);
+  }
+}
