@@ -95,8 +95,9 @@ body.qz-editor-mode .editor-settings{position:static;max-height:none;overflow:vi
 /* V3: dialog chrome never overlaps its content. */
 /* Preserve geometry and flex direction even during native discrete exit.
    Only visibility changes with [open]; never reset layout mid-animation. */
-dialog.qz-modal,.analytics-main dialog.qz-modal{display:none;flex-direction:column;height:auto;max-height:calc(100dvh - 24px);overflow:hidden;padding:0;gap:0;box-sizing:border-box}
-dialog.qz-modal[open],.analytics-main dialog.qz-modal[open]{display:flex}
+/* Tahap 8 V4: all shared dialogs fit their content, with bounded scrollable bodies. */
+dialog.qz-modal,.analytics-main dialog.qz-modal,dialog#own-password-dialog.qz-modal{display:none;flex-direction:column;height:fit-content;min-height:0;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:hidden;padding:0;gap:0;box-sizing:border-box}
+dialog.qz-modal[open],.analytics-main dialog.qz-modal[open],dialog#own-password-dialog.qz-modal[open]{display:flex}
 dialog.qz-modal .dialog-head.qz-context-head{position:static;flex:none;margin:0;padding:16px 22px;z-index:auto}
 dialog.qz-modal .qz-modal-body{min-height:0;flex:0 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:18px 22px;scroll-padding:12px;scrollbar-width:thin}
 dialog.qz-modal .qz-modal-body:focus-within{scrollbar-color:var(--qz-scroll-thumb) transparent}
@@ -110,7 +111,7 @@ dialog.qz-modal .qz-modal-body>.muted:first-child{margin-top:0}
 dialog.qz-modal .qz-modal-body>p:last-child{margin-bottom:0}
 dialog.qz-modal .qz-toast-local{position:static;flex:none;margin:0 22px 10px}
 @media(max-width:639px){
- dialog.qz-modal,.analytics-main dialog.qz-modal{max-height:calc(100dvh - 10px);padding:0}
+ dialog.qz-modal,.analytics-main dialog.qz-modal,dialog#own-password-dialog.qz-modal{max-height:calc(100vh - 10px);max-height:calc(100dvh - 10px);padding:0}
  dialog.qz-modal .dialog-head.qz-context-head{padding:13px 16px}
  dialog.qz-modal .qz-modal-body{padding:16px}
  dialog.qz-modal .qz-modal-actions{padding:12px 16px max(14px,env(safe-area-inset-bottom))}
@@ -422,37 +423,4 @@ dialog.qz-action-sheet::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
  .public-top .top-actions>.btn:not(.qz-language-switch){min-width:0;padding-inline:9px;white-space:nowrap}
  .public-top .brand{gap:5px;min-width:0}
  .public-top .brand-mark{flex:none}
-}
-
-/* Tahap 8 Revisi V3 — account dialogs must size to their content.
-   The shared qz-modal height:auto plus fixed inset:0 stretches on desktop.
-   Override only these two dialogs; retain header/body/footer flex and exit motion. */
-dialog#account-dialog.qz-modal,
-dialog#own-password-dialog.qz-modal {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  height: fit-content;
-  min-height: 0;
-  max-height: calc(100vh - 32px);
-  max-height: calc(100dvh - 32px);
-  overflow: hidden;
-  box-sizing: border-box;
-}
-/* Scroll only the content when the viewport or on-screen keyboard is short. */
-dialog#account-dialog.qz-modal > .qz-modal-body,
-dialog#own-password-dialog.qz-modal > .qz-dialog-form > .qz-modal-body {
-  flex: 0 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-@media (max-width: 639px) {
-  dialog#account-dialog.qz-modal,
-  dialog#own-password-dialog.qz-modal {
-    inset: auto 0 0;
-    margin: 0;
-    max-height: calc(100vh - 10px);
-    max-height: calc(100dvh - 10px);
-  }
 }
