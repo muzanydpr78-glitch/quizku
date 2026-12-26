@@ -1,0 +1,8 @@
+/* Stage 9 install UI: only visible in supported, non-standalone browser contexts. */
+.qz-pwa-install[hidden],.qz-pwa-help[hidden]{display:none!important}
+.qz-pwa-install{display:grid;justify-items:start;gap:8px;margin-top:14px;min-width:0}
+.qz-pwa-install .btn{min-height:44px;max-width:100%;white-space:normal;gap:8px}
+.qz-pwa-install .icon{width:19px;height:19px;flex:none}
+.qz-pwa-help{margin:0;line-height:1.5;overflow-wrap:anywhere}
+.qz-pwa-install--account{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:639px){.qz-pwa-install .btn{width:100%}}

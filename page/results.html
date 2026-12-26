@@ -13,6 +13,11 @@
 <link rel="stylesheet" href="../account-v7.css">
 <link rel="stylesheet" href="../polish-v7.css">
 <script src="../script/route-ui.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../pwa.css">
+<script src="../script/pwa.js" defer></script>
 </head>
 <body class="" data-root="../" data-page="results" data-required-role="">
 <a class="skip-link" href="#main"><!--qz-i18n-->Lewati ke konten</a>
@@ -46,7 +51,7 @@
  <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-heading">
    <div class="dialog-head"><h2 id="account-heading"><!--qz-i18n-->Akun saya</h2><button class="icon-btn" data-close-account type="button" aria-label="Tutup akun" data-qz-i18n-attrs="aria-label"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
    <div class="account-details min-w-0"><span class="avatar large" data-avatar>QK</span><div><h3 data-person-name>—</h3><p class="muted" data-person-email>—</p><span class="status-pill success" data-person-role>—</span></div></div>
-   <div class="qz-language-section"><div class="qz-language-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m4 0c0 5-4 9-10 12m2-9c2 4 4 6 8 8m2 5 4-10 4 10m-7-3h6"/></svg><div><strong><!--qz-i18n-->Bahasa</strong><p class="quiet"><!--qz-i18n-->Bahasa tampilan aplikasi</p></div></div><div class="qz-language-options" role="group" aria-label="Pilih bahasa" data-qz-i18n-attrs="aria-label"><button type="button" class="btn" data-qz-language="id" lang="id">Indonesia</button><button type="button" class="btn" data-qz-language="en" lang="en">English</button></div></div><div class="dialog-actions"><button class="btn account-change-action" type="button" data-change-password><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><!--qz-i18n--> Ubah password</button><button class="btn btn-primary" type="button" data-logout><!--qz-i18n-->Keluar dari akun</button></div>
+   <div class="qz-language-section"><div class="qz-language-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m4 0c0 5-4 9-10 12m2-9c2 4 4 6 8 8m2 5 4-10 4 10m-7-3h6"/></svg><div><strong><!--qz-i18n-->Bahasa</strong><p class="quiet"><!--qz-i18n-->Bahasa tampilan aplikasi</p></div></div><div class="qz-language-options" role="group" aria-label="Pilih bahasa" data-qz-i18n-attrs="aria-label"><button type="button" class="btn" data-qz-language="id" lang="id">Indonesia</button><button type="button" class="btn" data-qz-language="en" lang="en">English</button></div></div><div class="qz-pwa-install qz-pwa-install--account" data-pwa-install hidden><button type="button" class="btn" aria-controls="pwa-install-help" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg><!--qz-i18n-->Instal QuizKu</button><p class="quiet qz-pwa-help" id="pwa-install-help" data-pwa-help role="status" hidden></p></div><div class="dialog-actions"><button class="btn account-change-action" type="button" data-change-password><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><!--qz-i18n--> Ubah password</button><button class="btn btn-primary" type="button" data-logout><!--qz-i18n-->Keluar dari akun</button></div>
  </dialog>
 <dialog id="own-password-dialog" class="account-dialog" aria-labelledby="own-password-heading">
   <div class="dialog-head"><h2 id="own-password-heading"><!--qz-i18n-->Ubah password</h2><button class="icon-btn" type="button" data-close-password aria-label="Tutup" data-qz-i18n-attrs="aria-label">×</button></div>

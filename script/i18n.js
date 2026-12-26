@@ -2,6 +2,9 @@
 (function(g){
 'use strict';
 const key='quizku-language', dictionary=Object.freeze({
+  "Instal QuizKu": "Install QuizKu",
+  "Di Chrome atau Edge, buka menu browser dan pilih Instal aplikasi atau Tambahkan ke layar utama jika tersedia. Di Safari iPhone, pilih Bagikan lalu Tambah ke Layar Utama.": "In Chrome or Edge, open the browser menu and choose Install app or Add to Home screen if available. In Safari on iPhone, use Share and then Add to Home Screen.",
+  "Ikuti proses instalasi dari browser.": "Follow the browser's installation steps.",
   "Identitas unik": "Unique identities",
   "Pilih hingga 3 pertanyaan untuk grafik. Judul mengikuti pertanyaan; jenis grafik dapat disesuaikan.": "Choose up to 3 questions for charts. Titles follow the questions; chart types can be customized.",
   "Jenis grafik": "Chart type",

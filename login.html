@@ -11,6 +11,11 @@
 <link rel="stylesheet" href="./account-v7.css">
 <link rel="stylesheet" href="./polish-v7.css">
 <script src="./script/route-ui.js"></script>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./pwa.css">
+<script src="./script/pwa.js" defer></script>
 </head>
 <body class="public-page qz-login-page" data-root="./" data-page="" data-required-role="">
 <a class="skip-link" href="#main"><!--qz-i18n-->Lewati ke konten</a>
@@ -29,6 +34,7 @@
   <div class="login-feedback"><div class="alert alert-error" id="login-error" role="alert" hidden></div></div>
   </form>
   <p class="login-note"><!--qz-i18n-->Akun dibuat oleh Super Admin. Jika terkendala akses, hubungi pengelola QuizKu.</p>
+ <div class="qz-pwa-install" data-pwa-install hidden><button type="button" class="btn" aria-controls="pwa-install-help" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg><!--qz-i18n-->Instal QuizKu</button><p class="quiet qz-pwa-help" id="pwa-install-help" data-pwa-help role="status" hidden></p></div>
  </section>
 </main><footer class="container public-footer">QuizKu · Muhammad Muzany Mulyoutomo</footer><div class="toast-region" id="toast-region" aria-live="polite"></div>
 <script src="./script/i18n-init.js"></script>
