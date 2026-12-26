@@ -1,0 +1,38 @@
+/* Tahap 7 V1 — shared password visibility, status and dialog; preserves V8 layout. */
+.password-wrap.has-eye{position:relative;min-width:0}
+.password-wrap.has-eye input:not([type=checkbox]):not([type=radio]){padding-right:58px!important;min-width:0}
+.password-wrap.has-eye .password-toggle{position:absolute;right:4px;top:50%;bottom:auto;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--text-secondary)}
+.password-wrap.has-eye .password-toggle:hover{background:var(--surface-soft)}
+.password-wrap.has-eye .password-toggle .icon{width:20px;height:20px}
+.password-wrap.has-eye .password-toggle:not([aria-pressed=true]) .eye-off,.password-wrap.has-eye .password-toggle[aria-pressed=true] .eye-on{display:none}
+.login-feedback{height:82px;display:flex;align-items:center;overflow:auto;margin-top:8px}
+.login-card .login-feedback .alert{width:100%;margin:0;padding:10px 12px;max-height:100%;overflow:auto;overflow-wrap:anywhere}
+.login-feedback .alert-success{background:var(--positive-bg);color:var(--positive);border-color:var(--positive)}
+.login-card .login-note{margin-top:8px;padding-top:14px}
+.login-card,.login-aside{min-width:0}
+@media(min-width:1024px){
+ .login-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch;align-content:center}
+ .login-aside{width:100%;min-height:520px;align-self:stretch}
+ .login-card{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-self:stretch}
+}
+.account-dialog .dialog-actions{flex-wrap:wrap}
+.account-dialog .account-change-action{display:flex;align-items:center;gap:.5rem}
+#own-password-dialog{max-height:calc(100dvh - 24px);overflow:auto}
+#own-password-dialog .dialog-head{margin-bottom:10px}
+#own-password-form{display:grid;gap:12px;margin-top:16px}
+#own-password-form .field{margin:0}
+#own-password-form .dialog-actions{margin-top:8px}
+#own-password-form .alert{overflow-wrap:anywhere}
+@media(max-width:639px){.login-feedback{height:82px}.account-dialog .dialog-actions .btn{flex:1;min-width:0;padding:10px 12px}.account-dialog .account-change-action{white-space:normal}}
+/* Loading and actual empty state, shown instead of empty chart cards. */
+.a-workspace-state{display:grid;place-items:center;text-align:center;align-content:center;gap:12px;min-height:270px;padding:32px 20px;margin:16px 0;position:relative;overflow:hidden}
+.a-workspace-state h2{font-size:clamp(20px,2.5vw,25px);max-width:34ch}
+.a-workspace-state p{max-width:52ch;color:var(--text-secondary)}
+.a-workspace-icon{width:68px;height:68px;display:grid;place-items:center;background:var(--brand-tint);color:var(--brand-cobalt);border-radius:22px}
+.a-workspace-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .a-workspace-icon{color:#93c5fd}
+.a-workspace-state .btn{margin-top:5px}
+.a-workspace-state .spinner{width:42px;height:42px;border-width:3px}
+.a-sync[data-state=loading]::before{background:transparent;width:12px;height:12px;flex-basis:12px;border:2px solid var(--line);border-top-color:var(--brand-cobalt);animation:spin .8s linear infinite}
+@media(max-width:639px){.a-workspace-state{min-height:250px;padding:24px 16px}}
+#own-password-message.alert-success{background:var(--positive-bg);color:var(--positive);border-color:var(--positive)}

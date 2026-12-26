@@ -1,0 +1,58 @@
+/* Tahap 6: tampilan daftar Builder saja, editor dan dialog lifecycle tidak diubah. */
+.builder-main #forms-grid{display:block;min-width:0}
+.builder-main .builder-list-icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.builder-main .builder-filter-toggle{display:none}
+.builder-table-card{overflow:hidden;border-radius:20px;padding:0;min-width:0}
+.builder-table-scroll{max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.builder-list-table{border-collapse:collapse;width:100%;min-width:690px;font-size:13px;text-align:left}
+.builder-list-table th{background:var(--surface-soft);padding:14px 14px;color:var(--text-secondary);font-size:12px;font-weight:650;white-space:nowrap;text-align:left}
+.builder-list-table td{padding:14px 14px;border-top:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+.builder-list-table tbody tr:hover{background:var(--surface-soft)}
+.builder-list-table td:first-child{min-width:190px;width:30%}
+.builder-list-table td:last-child{width:1%;white-space:nowrap}
+.builder-table-name{display:flex;align-items:center;gap:10px;min-width:0}
+.builder-table-name-text{display:grid;gap:3px;min-width:0}
+.builder-table-name-text strong{font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.builder-table-desc{font-size:11px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.builder-form-icon{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--brand-tint);color:var(--brand-cobalt)}
+.builder-form-icon.mode-survey,.builder-mode-badge.mode-survey{background:#dff4f5;color:#0e7181}
+.builder-mode-badge{display:inline-flex;align-items:center;white-space:normal;line-height:1.3;font-size:11px;font-weight:600;padding:5px 8px;border-radius:7px;background:var(--brand-tint);color:#1d4ed8}
+[data-theme=dark] .builder-form-icon.mode-quiz,[data-theme=dark] .builder-mode-badge.mode-quiz{color:#a5c7ff}
+[data-theme=dark] .builder-form-icon.mode-survey,[data-theme=dark] .builder-mode-badge.mode-survey{background:#16444c;color:#a2eaf2}
+.builder-icon-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:5px}
+.builder-action-icon,.builder-more-button{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text-secondary);cursor:pointer;padding:0;transition:background .15s,border-color .15s,transform .15s}
+.builder-action-icon:hover,.builder-more-button:hover{background:var(--surface-soft);border-color:currentColor;transform:translateY(-1px)}
+.tone-blue{color:#2563eb}.tone-slate{color:#64748b}.tone-cyan{color:#0891b2}.tone-amber{color:#b45309}.tone-green{color:#16803c}.tone-red{color:#dc2626}
+[data-theme=dark] .tone-blue{color:#93c5fd}[data-theme=dark] .tone-slate{color:#cbd5e1}[data-theme=dark] .tone-cyan{color:#67e8f9}[data-theme=dark] .tone-amber{color:#fcd34d}[data-theme=dark] .tone-green{color:#86efac}[data-theme=dark] .tone-red{color:#fda4af}
+.builder-mobile-list{display:none}
+.builder-compact-tile{display:grid;gap:9px;padding:14px;min-width:0;border-radius:19px}
+.builder-compact-top{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:start;gap:9px}
+.builder-compact-top .builder-form-icon{width:36px;height:36px;border-radius:10px}
+.builder-compact-main{min-width:0;display:grid;gap:3px}.builder-compact-main h3{font-size:14px;line-height:1.4;overflow-wrap:anywhere;margin:0}.builder-compact-main p{font-size:11px;overflow-wrap:anywhere;margin:0}
+.builder-compact-top .status-pill{white-space:normal;max-width:110px;text-align:center;line-height:1.25}
+.builder-compact-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:12px}
+.builder-compact-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding-top:9px;border-top:1px solid var(--line)}
+.builder-main .builder-compact-actions>.btn{justify-self:start;display:inline-flex;gap:7px;min-height:44px;padding:8px 13px;border-radius:10px;font-size:12px}
+.builder-card-menu{justify-self:end}
+.builder-more-button{width:44px;height:44px;list-style:none}
+.builder-more-button::-webkit-details-marker{display:none}
+.builder-card-menu[open]{grid-column:1/-1;width:100%}
+.builder-card-menu[open]>summary{margin-left:auto;margin-bottom:7px}
+.builder-card-menu-items{display:grid;gap:3px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}
+.builder-menu-action{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;font:inherit;font-size:13px;font-weight:600;text-align:left}
+.builder-menu-action:hover,.builder-menu-action:focus-visible{background:var(--surface)}
+@media(pointer:coarse){.builder-action-icon{width:42px;height:42px}}
+@media(max-width:639px){
+ .builder-table-card{display:none}
+ .builder-mobile-list{display:grid;gap:10px}
+ .builder-main #list-filter-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+ .builder-main #list-filter-toolbar .search-field{grid-column:1}
+ .builder-main .builder-filter-toggle{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 10px;border-radius:12px;white-space:nowrap}
+ .builder-main .builder-filter-toggle .icon{width:16px;height:16px}
+ .builder-main #list-filter-toolbar:not(.builder-filters-open)>.builder-filter:not(.search-field),.builder-main #list-filter-toolbar:not(.builder-filters-open)>#clear-filters{display:none!important}
+ .builder-main #list-filter-toolbar.builder-filters-open>.builder-filter:not(.search-field){grid-column:1/-1}
+ .builder-main #list-filter-toolbar.builder-filters-open>#clear-filters{grid-column:1/-1;justify-self:start}
+ .builder-main .pagination{gap:8px;flex-wrap:wrap}
+ .builder-main .pagination .btn{font-size:12px;padding-inline:10px}
+}
+@media(max-width:340px){.builder-compact-top{grid-template-columns:32px minmax(0,1fr)}.builder-compact-top>.status-pill{grid-column:2;justify-self:start}.builder-compact-top .builder-form-icon{width:32px;height:32px}}

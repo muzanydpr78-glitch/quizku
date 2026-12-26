@@ -1,0 +1,23 @@
+.admin-panel{margin-bottom:1.25rem;min-width:0}
+.admin-heading{align-items:center;flex-wrap:wrap;gap:.75rem}
+.admin-heading p{margin:.25rem 0 0}
+.admin-filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) auto;align-items:end;gap:.75rem;margin:1rem 0}
+.admin-filters label{display:grid;gap:.35rem;font-size:.875rem;font-weight:600;min-width:0}
+.admin-filters input,.admin-filters select,.admin-dialog select{width:100%;min-width:0;font:inherit;color:inherit;background:transparent;border:1px solid var(--border,#d4d9e2);border-radius:12px;padding:.7rem .8rem;min-height:44px}
+.admin-filters.audit-filters{grid-template-columns:minmax(0,340px) auto;justify-content:start}
+.admin-table td{vertical-align:middle;overflow-wrap:anywhere}
+.admin-table td:first-child{min-width:130px}
+.admin-table .inline-profile{min-width:0}
+.admin-table .inline-profile strong{overflow-wrap:anywhere}
+.admin-table .admin-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+.admin-actions .icon-btn{width:42px;height:42px;flex-shrink:0}
+.admin-pagination{display:flex;align-items:center;justify-content:center;gap:.8rem;padding-top:1rem}
+.admin-pagination[hidden],.admin-dialog [hidden]{display:none!important}
+.admin-dialog{width:min(94vw,540px);max-height:calc(100dvh - 2rem);overflow:auto}
+.admin-dialog-form{display:grid;gap:.9rem;margin-top:.8rem}
+.admin-dialog-form .field{margin:0}
+.admin-dialog-form input:not([type=checkbox]){width:100%;font-size:1rem}
+.admin-confirm{display:flex;align-items:flex-start;gap:.7rem;font-size:.875rem}
+.admin-confirm input{width:20px;height:20px;flex-shrink:0;margin:0}
+#admin-dialog-message:not(:empty){padding:.75rem;border:1px solid #e45e5e;border-radius:10px}
+@media(max-width:700px){.admin-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-filters label:first-child{grid-column:1/-1}.admin-filters button{grid-column:1/-1}.admin-filters.audit-filters{grid-template-columns:1fr}.admin-table th,.admin-table td{padding:.65rem .5rem}.admin-table .inline-profile{gap:.3rem}.admin-table .avatar{display:none}.admin-table .admin-actions{min-width:88px}}

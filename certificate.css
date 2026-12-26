@@ -1,0 +1,37 @@
+/* Scoped Stage 5 additions; inherits MUZ light/dark tokens and compact button system. */
+.cert-main{width:min(1100px,calc(100% - 32px));margin:18px auto 36px}
+.cert-back{margin-bottom:10px;padding-left:0}
+.cert-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:8px 0 18px}
+.cert-heading h1{margin:0 0 7px}.cert-heading .eyebrow{margin:0 0 6px}.cert-heading .status-pill{flex:none;margin-top:8px}
+.cert-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:18px;align-items:start}
+.cert-preview,.cert-details{padding:20px;min-width:0}
+.cert-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.cert-panel-head h2,.cert-details h2{font-size:20px;margin:0 0 6px}
+.cert-preview canvas,.template-canvas{width:100%;display:block;height:auto;aspect-ratio:2400/1697;border-radius:10px;border:1px solid var(--line);background:white}
+.cert-preview .quiet{margin-top:10px;text-align:center;font-size:12px}
+.cert-details dl{margin:10px 0 16px}.cert-details dl div{border-bottom:1px solid var(--line);padding:10px 0}
+.cert-details dt{color:var(--text-secondary);font-size:12px}.cert-details dd{margin:3px 0 0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.cert-code{display:grid;gap:7px;margin-bottom:14px}.cert-code strong{font-size:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.cert-code .btn{justify-self:start}.cert-primary{width:100%;margin-top:12px}
+.cert-confirm-name{margin:12px 0;padding:14px;border-radius:12px;background:var(--surface-soft);font-size:18px;font-weight:700;overflow-wrap:anywhere}
+#name-dialog .dialog-actions{margin-top:18px}#cert-feedback{margin-top:9px;overflow-wrap:anywhere}
+.verify-main{max-width:620px}.verify-form{margin-bottom:14px}.verify-form .field{margin-bottom:12px}
+.verify-result>h2{margin-top:12px}.verify-result>p{margin-bottom:10px}
+.cert-template-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cert-template{border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
+.cert-template h3{font-size:15px;margin:10px 0 4px}.cert-template .quiet{margin-bottom:8px}
+.cert-template-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cert-toggle{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary);cursor:pointer}
+.cert-toggle input{position:absolute;opacity:0;width:46px;height:30px;left:0;top:-2px;cursor:pointer}
+.cert-toggle-track{width:42px;height:24px;border-radius:999px;background:#94a3b8;padding:3px;display:block;transition:background .2s}
+.cert-toggle-track:after{content:"";display:block;width:18px;height:18px;border-radius:100%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .2s}
+.cert-toggle input:checked+.cert-toggle-track{background:#2563eb}.cert-toggle input:checked+.cert-toggle-track:after{transform:translateX(18px)}
+.cert-toggle input:focus-visible+.cert-toggle-track{outline:2px solid #2563eb;outline-offset:3px}.cert-toggle input:disabled+.cert-toggle-track{opacity:.5}
+.cert-revoke-form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.cert-revoke-form .field{flex:1;min-width:min(100%,260px);margin:0}.cert-revoke-form .btn{color:#be123c}
+.cert-admin-note{margin:8px 0 14px}.cert-admin-dialog{width:min(760px,calc(100% - 32px))}
+@media(max-width:800px){.cert-grid{grid-template-columns:1fr}.cert-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.cert-main{margin:12px auto 24px}.cert-heading{margin-bottom:14px}.cert-preview,.cert-details{padding:14px}.cert-template-grid{grid-template-columns:1fr}.cert-heading h1{font-size:28px}.cert-panel-head{gap:6px;flex-wrap:wrap}.cert-revoke-form .btn{width:100%}}
+.cert-admin-dialog.runner-dialog{width:min(760px,calc(100% - 32px))}
+.cert-admin-dialog .quiet{margin-top:10px}
+.cert-main h1{overflow-wrap:anywhere}
+@media(max-width:639px){.cert-admin-dialog.runner-dialog{width:100%}}

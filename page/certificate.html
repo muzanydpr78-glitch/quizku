@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>QuizKu — Sertifikat</title>
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../muz-v31.css"><link rel="stylesheet" href="../runner.css">
+<script src="../script/i18n.js"></script>
+<script src="../script/theme.js"></script>
+<link rel="stylesheet" href="../certificate.css">
+<link rel="stylesheet" href="../polish-v7.css">
+</head>
+<body class="runner-page">
+<a class="skip-link" href="#main"><!--qz-i18n-->Lewati ke konten</a>
+<header class="runner-header"><div class="runner-brandbar glass">
+<a href="../index.html" class="brand" aria-label="QuizKu Beranda" data-qz-i18n-attrs="aria-label"><span class="brand-mark"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="4"/><path d="m8 9 2 2 4-4M8 15l2 2 4-4M16 10h.01M16 16h.01"/></svg></span>QuizKu</a>
+<div class="top-actions"><button type="button" class="btn qz-language-switch" data-qz-language-toggle aria-label="Pilih bahasa" data-qz-i18n-attrs="aria-label"><span data-qz-language-current>ID</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></button><button class="icon-btn" type="button" data-theme-toggle aria-label="Ubah tema" data-qz-i18n-attrs="aria-label"><svg class="icon sun-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="icon moon-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg></button></div>
+</div></header>
+<main id="main" class="cert-main">
+ <a class="btn btn-ghost cert-back" id="back-result" href="../index.html"><!--qz-i18n-->← Kembali ke hasil</a>
+ <section class="card runner-state" id="cert-loading" role="status"><div class="spinner"></div><h2><!--qz-i18n-->Menyiapkan sertifikat</h2><p class="muted"><!--qz-i18n-->Memeriksa hasil pada server…</p></section>
+ <section class="card runner-state" id="cert-error" hidden><h1 id="cert-error-title"><!--qz-i18n-->Sertifikat belum tersedia</h1><p class="muted" id="cert-error-message"></p><div class="actions"><button class="btn btn-primary" id="cert-retry" type="button"><!--qz-i18n-->Coba lagi</button><a class="btn" href="verify.html"><!--qz-i18n-->Verifikasi kode</a></div></section>
+ <section id="cert-ready" hidden>
+  <div class="cert-heading"><div><p class="eyebrow"><!--qz-i18n-->Sertifikat digital</p><h1 id="cert-title"><!--qz-i18n-->Sertifikat kelulusan</h1><p class="muted" id="cert-lead"><!--qz-i18n-->Periksa ejaan nama Anda sebelum menerbitkan sertifikat.</p></div><span class="status-pill success" id="cert-status"><!--qz-i18n-->Lulus</span></div>
+  <div class="cert-grid">
+   <div class="card cert-preview"><div class="cert-panel-head"><h2><!--qz-i18n-->Pratinjau</h2><span class="status-pill neutral" id="template-label"></span></div><canvas id="certificate-canvas" role="img" aria-label="Pratinjau sertifikat kelulusan" data-qz-i18n-attrs="aria-label"></canvas><p class="quiet"><!--qz-i18n-->PNG · 2400 × 1697 px · Lanskap</p></div>
+   <aside class="card cert-details"><h2><!--qz-i18n-->Detail sertifikat</h2><dl id="cert-facts"><div><dt><!--qz-i18n-->Nama peserta</dt><dd id="cert-name"></dd></div><div><dt><!--qz-i18n-->Kuis</dt><dd id="cert-quiz"></dd></div><div><dt><!--qz-i18n-->Nilai akhir</dt><dd id="cert-score"></dd></div><div><dt><!--qz-i18n-->Tanggal terbit (WIB)</dt><dd id="cert-date"></dd></div></dl>
+    <div class="cert-code" id="code-panel" hidden><span class="quiet"><!--qz-i18n-->Kode verifikasi</span><strong id="cert-code"></strong><button class="btn" id="copy-code" type="button"><!--qz-i18n-->Salin kode</button><a class="btn btn-ghost" id="verify-link" href="verify.html"><!--qz-i18n-->Verifikasi sertifikat →</a></div>
+    <p class="alert" id="cert-note"><!--qz-i18n-->Nama dan skor berasal dari hasil yang tersimpan. Hubungi kreator jika ada kesalahan nama.</p>
+    <button class="btn btn-primary cert-primary" id="cert-download" type="button"><!--qz-i18n-->Terbitkan &amp; unduh PNG</button><p class="quiet" id="cert-feedback" role="status"></p>
+   </aside>
+  </div>
+ </section>
+ <footer class="runner-footer"><!--qz-i18n-->QuizKu · Sertifikat digital</footer>
+</main>
+<dialog class="runner-dialog" id="name-dialog" aria-labelledby="name-heading">
+ <div class="dialog-head"><h2 id="name-heading"><!--qz-i18n-->Sudah benar nama Anda?</h2><button class="icon-btn" type="button" id="name-close" aria-label="Tutup" data-qz-i18n-attrs="aria-label">×</button></div>
+ <p class="muted"><!--qz-i18n-->Nama ini akan dicetak sesuai data respons. Jika salah, pilih Tidak dan hubungi kreator.</p><div class="cert-confirm-name" id="confirm-name"></div>
+ <p class="quiet"><!--qz-i18n-->Dengan menerbitkan sertifikat, nama, judul kuis, nilai, penerbit, serta tanggal terbit dapat dilihat oleh siapa pun yang memiliki kode verifikasi. Jangan bagikan kode jika ingin menjaga privasi.</p>
+ <div class="dialog-actions"><button class="btn" type="button" id="name-no" autofocus><!--qz-i18n-->Tidak</button><button class="btn btn-primary" type="button" id="name-yes"><!--qz-i18n-->Ya, unduh PNG</button></div>
+</dialog>
+<script src="../script/i18n-init.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../script/config.js"></script><script src="../script/cert-canvas.js"></script><script src="../script/cert-client.js"></script><script src="../script/certificate.js"></script>
+<script src="../script/polish.js"></script>
+</body></html>

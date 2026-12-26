@@ -1,0 +1,62 @@
+/* Builder 3.1 — compact overrides; load after existing builder.css. */
+.builder-main .builder-toolbar input:not([type=checkbox]):not([type=radio]),
+.builder-main .builder-toolbar select,
+.builder-main #editor-view input:not([type=checkbox]):not([type=radio]),
+.builder-main #editor-view select,
+.builder-main #editor-view textarea,
+.builder-main .builder-dialog input:not([type=checkbox]):not([type=radio]),
+.builder-main .builder-dialog textarea{
+ font:400 13px/1.5 var(--font-body);min-height:38px;padding:8px 12px;border-radius:12px;
+}
+.builder-main #editor-view textarea{min-height:80px}
+.builder-main .builder-toolbar .search-wrap .icon{width:16px;height:16px;left:12px}
+.builder-main .builder-toolbar .search-wrap input[type=search]{padding-inline-start:36px;padding-inline-end:12px}
+.builder-main .builder-filter label,.builder-main .field-label,.builder-main .field label{font-size:12px;font-weight:600}
+.builder-main .quiet{font-size:12px;line-height:1.5}
+.builder-main .editor-card .field{margin-bottom:14px}
+.builder-main .chip{font-size:12px;gap:5px;padding:4px 8px;max-width:100%;border-radius:10px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.builder-main .chip button{width:28px;height:28px;min-width:28px;min-height:28px;flex:none}
+.builder-main .btn{border-radius:10px;min-height:36px;padding:7px 13px;font-size:13px;line-height:1.25}
+.builder-main .tile-actions .btn{border-radius:9px;min-height:34px;padding:6px 10px;font-size:12px}
+.builder-main .editor-top .btn,.builder-main .dialog-actions .btn{min-height:38px}
+.builder-main .builder-dialog{border-radius:32px;box-shadow:var(--shadow-glass)}
+.builder-main .confirm-dialog{border-radius:24px}
+.builder-main .editor-top{box-shadow:var(--shadow-sm)}
+.builder-main .question-card,.builder-main .editor-card{border-radius:24px}
+.builder-main .muz-toggle-row{font-size:13px;gap:12px;min-height:44px;margin-bottom:8px;cursor:pointer}
+.builder-main .point-row .muz-toggle-row{gap:12px;margin:0}
+.muz-switch{display:inline-grid;place-items:center;position:relative;width:48px;height:44px;flex:0 0 48px}
+.builder-main .muz-switch input[type=checkbox]{
+ opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1;
+}
+.muz-switch-track{pointer-events:none;display:block;position:relative;width:44px;height:26px;border-radius:9999px;background:#94A3B8;border:1px solid #64748b45;transition:background .15s var(--ease-smooth)}
+.muz-switch-track::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 3px #0f172a33;transition:transform .25s var(--ease-smooth)}
+.muz-switch input:checked+.muz-switch-track{background:#2563EB;border-color:#2563EB}
+.muz-switch input:checked+.muz-switch-track::after{transform:translateX(18px)}
+.muz-switch input:focus-visible+.muz-switch-track{outline:3px solid var(--focus);outline-offset:3px}
+.muz-switch input:disabled{cursor:not-allowed}.muz-switch input:disabled+.muz-switch-track{opacity:.5}
+[data-theme=dark] .muz-switch-track{background:#64748B}
+[data-theme=dark] .muz-switch input:checked+.muz-switch-track{background:#2563EB}
+.photo-config{background:var(--surface-soft);padding:16px;border:1px solid var(--line);border-radius:16px;margin:12px 0 4px}
+.photo-config-title{font:700 14px/1.4 var(--font-display);margin:0 0 14px}
+.photo-config .quiet{margin:-4px 0 10px}.photo-config .quiet:last-child{margin-bottom:0}
+.photo-config .field{display:block}
+.photo-preview{display:grid;gap:12px}
+.photo-dropzone{border:1px dashed var(--line);background:var(--surface-soft);border-radius:16px;min-height:128px;padding:16px;display:grid;justify-items:center;align-content:center;gap:6px;text-align:center}
+.photo-glyph{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--brand-tint);color:var(--brand-cobalt);font-size:22px}
+.photo-actions{display:flex;flex-wrap:wrap;gap:8px}
+.photo-actions .btn{flex:1;min-width:120px}
+@media(max-width:639px){
+ .builder-main .editor-top{top:92px}
+ .builder-main .builder-toolbar input:not([type=checkbox]):not([type=radio]),.builder-main .builder-toolbar select,
+ .builder-main #editor-view input:not([type=checkbox]):not([type=radio]),.builder-main #editor-view select,
+ .builder-main .builder-dialog input:not([type=checkbox]):not([type=radio]){min-height:44px}
+ .builder-main .btn,.builder-main .tile-actions .btn,.builder-main .editor-top .btn,.builder-main .dialog-actions .btn{min-height:44px}
+ .builder-main .builder-dialog,.builder-main .confirm-dialog{border-radius:24px 24px 0 0}
+ .builder-main .chip button{height:44px;width:44px;min-height:44px;min-width:44px}
+ .photo-config{padding:12px}
+}
+@media(pointer:coarse){
+ .builder-main .btn,.builder-main .tile-actions .btn,.builder-main .editor-top .btn,.builder-main .dialog-actions .btn{min-height:44px}
+ .builder-main .chip button{min-height:44px;min-width:44px}
+}

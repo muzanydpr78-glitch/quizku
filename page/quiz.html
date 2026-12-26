@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>QuizKu — Pengerjaan</title>
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../muz-v31.css"><link rel="stylesheet" href="../runner.css">
+<script src="../script/i18n.js"></script>
+<script src="../script/theme.js"></script>
+<link rel="stylesheet" href="../polish-v7.css">
+</head>
+<body class="runner-page">
+<a class="skip-link" href="#main"><!--qz-i18n-->Lewati ke konten</a>
+<header class="runner-header"><div class="runner-brandbar glass">
+<a href="../index.html" class="brand" aria-label="QuizKu Beranda" data-qz-i18n-attrs="aria-label"><span class="brand-mark"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="4"/><path d="m8 9 2 2 4-4M8 15l2 2 4-4M16 10h.01M16 16h.01"/></svg></span>QuizKu</a>
+<div class="top-actions"><button type="button" class="btn qz-language-switch" data-qz-language-toggle aria-label="Pilih bahasa" data-qz-i18n-attrs="aria-label"><span data-qz-language-current>ID</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></button><button class="icon-btn" type="button" data-theme-toggle aria-label="Ubah tema" data-qz-i18n-attrs="aria-label"><svg class="icon sun-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="icon moon-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg></button></div>
+</div></header>
+<main id="main" class="runner-main">
+<section class="card runner-state" id="loading-view" aria-live="polite"><div class="spinner" aria-hidden="true"></div><h2><!--qz-i18n-->Menyiapkan form</h2><p class="muted"><!--qz-i18n-->Memeriksa tautan dan sesi…</p></section>
+<section id="error-view" class="card runner-state" hidden><h1 id="error-title"><!--qz-i18n-->Form tidak tersedia</h1><p id="error-detail" class="muted"></p><div class="actions"><button type="button" class="btn btn-primary" id="retry-load"><!--qz-i18n-->Coba lagi</button><a class="btn" href="../index.html"><!--qz-i18n-->Beranda</a><button class="btn" type="button" id="reset-session" hidden><!--qz-i18n-->Hapus sesi perangkat</button></div></section>
+<section id="start-view" hidden>
+ <div class="runner-intro card"><div class="runner-kicker"><span class="status-pill neutral" id="start-category"></span><span class="status-pill success" id="start-mode"></span></div><h1 id="start-title"></h1><p id="start-description" class="runner-description muted" hidden></p>
+ <div class="runner-facts"><div><span class="quiet"><!--qz-i18n-->Pertanyaan</span><strong id="start-count"></strong></div><div><span class="quiet"><!--qz-i18n-->Batas waktu</span><strong id="start-time"></strong></div></div></div>
+ <form class="card runner-card" id="identity-form" novalidate><h2><!--qz-i18n-->Identitas peserta</h2><p class="quiet" id="identity-hint"></p>
+ <div class="field"><label for="participant-name"><!--qz-i18n-->Nama lengkap <span class="required-mark">*</span></label><input id="participant-name" autocomplete="name" maxlength="150" required placeholder="Nama sesuai identitas" data-qz-i18n-attrs="placeholder"></div>
+ <div id="identity-extra" hidden><div class="field"><label for="participant-email">Email</label><input id="participant-email" type="email" autocomplete="email" maxlength="254" placeholder="nama@contoh.com" data-qz-i18n-attrs="placeholder"></div><div class="field"><label for="participant-id"><!--qz-i18n-->ID peserta</label><input id="participant-id" autocomplete="off" maxlength="100" placeholder="ID terdaftar" data-qz-i18n-attrs="placeholder"></div></div>
+ <div id="remember-row" class="runner-remember" hidden><label class="runner-switch-row"><span><!--qz-i18n-->Ingat identitas di perangkat ini</span><span class="runner-switch"><input id="remember-device" type="checkbox" role="switch"><span aria-hidden="true"></span></span></label><p class="quiet"><!--qz-i18n-->Opsional, gunakan hanya pada perangkat pribadi. Anda dapat mengganti atau melupakan identitas kapan saja.</p><button type="button" class="btn btn-ghost" id="forget-identity" hidden><!--qz-i18n-->Lupakan identitas</button></div><p class="alert runner-note"><!--qz-i18n-->Waktu dimulai saat tombol Mulai ditekan. Jawaban disimpan sementara pada perangkat ini dan disinkronkan ke server. Gunakan perangkat pribadi bila memungkinkan; jangan membagikan sesi.</p>
+ <div id="start-error" class="alert alert-error" role="alert" hidden></div><button class="btn btn-primary runner-start" type="submit" id="start-button"><!--qz-i18n-->Mulai pengerjaan</button>
+ </form>
+</section>
+<section id="work-view" hidden>
+ <div class="runner-workhead"><div><p class="eyebrow" id="work-mode"></p><h1 id="work-title"></h1></div></div>
+ <div class="runner-progress glass" id="runner-progress"><div class="progress-main"><div class="progress-label"><span id="answered-count"><!--qz-i18n-->0 soal dijawab</span><span id="progress-percent">0%</span></div><progress id="progress-bar" value="0" max="100" aria-label="Pertanyaan dijawab" data-qz-i18n-attrs="aria-label"></progress></div><div id="timer-block" class="runner-timer"><span class="quiet" id="timer-label"><!--qz-i18n-->Sisa waktu</span><strong id="timer-value" aria-live="off">--:--</strong></div></div>
+ <p id="sync-status" class="runner-sync quiet" role="status" aria-live="polite"><!--qz-i18n-->Menyiapkan penyimpanan…</p>
+ <div id="work-error" class="alert alert-error" role="alert" hidden></div>
+ <div class="runner-layout">
+  <div class="runner-content"><div class="card runner-question" id="question-card"></div><div class="runner-actions"><button class="btn" id="prev-question" type="button"><!--qz-i18n-->← Sebelumnya</button><button class="btn btn-primary" id="next-question" type="button"><!--qz-i18n-->Berikutnya →</button><button class="btn btn-primary" id="submit-button" hidden type="button"><!--qz-i18n-->Kirim jawaban</button></div><button class="btn btn-ghost runner-review" id="review-button" type="button"><!--qz-i18n-->Periksa &amp; kirim jawaban</button></div>
+  <aside class="card runner-nav"><h2><!--qz-i18n-->Navigasi soal</h2><p class="quiet"><!--qz-i18n-->Pilih nomor untuk memeriksa jawaban.</p><div id="question-nav" class="nav-numbers"></div><div class="runner-legend"><span><i class="legend-current"></i><!--qz-i18n--> Aktif</span><span><i class="legend-answered"></i><!--qz-i18n--> Dijawab</span><span><i></i><!--qz-i18n--> Kosong</span></div></aside>
+ </div>
+ <div class="runner-recovery" hidden id="recovery-panel"><button class="btn btn-primary" type="button" id="retry-sync"><!--qz-i18n-->Coba sambungkan kembali</button></div>
+</section>
+<section id="result-view" class="card result-card" hidden>
+ <div class="result-symbol" aria-hidden="true">✓</div><p class="eyebrow" id="result-label"><!--qz-i18n-->Respons tersimpan</p><h1 id="result-title"></h1><p id="result-detail" class="muted"></p>
+ <div id="score-panel" class="result-score" hidden><span class="quiet" id="score-caption"></span><strong id="score-value"></strong><p class="quiet" id="score-detail"></p></div>
+ <div class="result-info" id="result-info"></div><p class="alert" id="result-note"></p><div class="actions result-actions"><a class="btn btn-primary" id="open-certificate" href="certificate.html" hidden><!--qz-i18n-->Lihat sertifikat</a><button class="btn btn-primary" type="button" id="repeat-survey" hidden><!--qz-i18n-->Isi survei berikutnya</button><button class="btn" type="button" id="forget-result" hidden><!--qz-i18n-->Lupakan identitas</button><button class="btn" type="button" id="clear-result"><!--qz-i18n-->Hapus sesi perangkat</button><a class="btn" href="../index.html"><!--qz-i18n-->Kembali ke beranda</a></div>
+</section>
+<footer class="runner-footer"><!--qz-i18n-->QuizKu · Pengerjaan peserta</footer>
+</main>
+<dialog class="runner-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+ <div class="dialog-head"><h2 id="confirm-title"><!--qz-i18n-->Kirim jawaban?</h2><button class="icon-btn" id="confirm-close" type="button" aria-label="Tutup" data-qz-i18n-attrs="aria-label">×</button></div><p class="muted" id="confirm-text"><!--qz-i18n-->Jawaban tidak dapat diubah setelah dikirim.</p><div class="dialog-actions"><button type="button" class="btn" id="confirm-cancel" autofocus><!--qz-i18n-->Tidak</button><button type="button" class="btn btn-primary" id="confirm-submit"><!--qz-i18n-->Ya, kirim</button></div>
+</dialog>
+<script src="../script/i18n-init.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../script/config.js"></script><script src="../script/runner-model.js"></script><script src="../script/runner-photo.js"></script><script src="../script/runner-extra.js"></script><script src="../script/quiz-runner.js"></script>
+<script src="../script/polish.js"></script>
+</body>
+</html>

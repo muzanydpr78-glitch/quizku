@@ -1,0 +1,425 @@
+/* V2: shared UI polish; loaded last on all pages. */
+:root{--qz-scroll-thumb:#8391a5;--qz-modal-pad:24px;--qz-motion:240ms;--qz-editor-offset:86px}
+[data-theme=dark]{--qz-scroll-thumb:#71839b}
+html, body, *{scrollbar-width:thin;scrollbar-color:transparent transparent}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:transparent;border-radius:20px}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+.qz-scrolling{scrollbar-color:var(--qz-scroll-thumb) transparent!important}
+.qz-scrolling::-webkit-scrollbar-thumb{background:var(--qz-scroll-thumb)}
+/* Keep scroll discoverable with keyboard focus and pointer hover on actual containers. */
+dialog:focus-visible,.table-wrap:hover,.a-table:hover,.builder-table-scroll:hover,.runner-media-grid:hover,.media-preview-grid:hover,.nav-numbers:hover,.editor-settings:hover{scrollbar-color:var(--qz-scroll-thumb) transparent}
+dialog:focus-visible::-webkit-scrollbar-thumb,.table-wrap:hover::-webkit-scrollbar-thumb,.a-table:hover::-webkit-scrollbar-thumb,.builder-table-scroll:hover::-webkit-scrollbar-thumb{background:var(--qz-scroll-thumb)}
+@media(forced-colors:active){*{scrollbar-color:auto!important}}
+/* Dialog icon and shared chrome. V3 defines layout below. */
+dialog.qz-modal{--qz-modal-pad:24px;padding:var(--qz-modal-pad);overscroll-behavior:contain}
+dialog.qz-modal .dialog-head.qz-context-head{background:var(--surface);display:flex;gap:12px;align-items:center;justify-content:flex-start;margin:0;padding:16px var(--qz-modal-pad);border-bottom:1px solid var(--line)}
+.qz-context-head h2,.qz-context-head h3{flex:1;min-width:0;font-size:clamp(18px,2.4vw,23px);overflow-wrap:anywhere;margin:0}
+.qz-context-head>.icon-btn{margin-left:auto;flex:0 0 44px}
+.qz-modal-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:13px;background:var(--brand-tint);color:var(--brand-cobalt)}
+.qz-modal-icon svg{width:22px;height:22px}
+.qz-modal-icon[data-tone=danger]{background:var(--danger-bg);color:var(--danger)}
+.qz-modal-icon[data-tone=success]{background:var(--positive-bg);color:var(--positive)}
+.qz-modal-icon[data-tone=purple]{background:#8b5cf61d;color:#8b5cf6}
+.qz-modal-icon[data-tone=cyan]{background:#06b6d41d;color:#0891b2}
+[data-theme=dark] .qz-modal-icon[data-tone=cyan]{color:#67e8f9}
+[data-theme=dark] .qz-modal-icon[data-tone=purple]{color:#c4b5fd}
+.qz-modal-icon[data-tone=blue]{color:var(--brand-cobalt)}
+[data-theme=dark] .qz-modal-icon[data-tone=blue]{color:#93c5fd}
+dialog.qz-modal .qz-context-head .icon-btn{width:44px;height:44px}
+dialog.qz-modal[open]{animation:qz-dialog-in var(--qz-motion) cubic-bezier(.2,.75,.2,1) both}
+@keyframes qz-dialog-in{from{opacity:0;translate:0 8px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+@keyframes qz-sheet-in{from{opacity:.6;translate:0 28px}to{opacity:1;translate:0 0}}
+@media(max-width:639px){dialog.qz-modal{--qz-modal-pad:18px;max-height:calc(100dvh - 12px);padding-bottom:max(var(--qz-modal-pad),env(safe-area-inset-bottom))}dialog.qz-modal .qz-context-head{padding:12px var(--qz-modal-pad)}dialog.qz-modal[open]{animation-name:qz-sheet-in}.qz-modal-icon{width:38px;height:38px;flex-basis:38px}}
+/* Dialog-local toast stays above top-layer backdrop; no content injected as HTML. */
+.qz-toast-local{position:sticky;bottom:0;z-index:6;margin-top:10px;pointer-events:none}
+.toast.toast-success,.toast.toast-error,.toast.toast-info,.toast.toast-warning{border:1px solid var(--line);background:var(--surface);color:var(--text);border-left:4px solid var(--brand-cobalt);box-shadow:var(--shadow)}
+.toast.toast-success{border-left-color:#16a34a}.toast.toast-error{border-left-color:var(--danger)}.toast.toast-warning{border-left-color:#d97706}
+.toast .toast-dismiss{color:var(--text-secondary);min-width:36px;min-height:36px}
+.qz-toast-local .toast{pointer-events:auto}
+.btn:not(:disabled):active,.icon-btn:not(:disabled):active,.bottom-nav a:active,.bottom-nav button:active{scale:.97;transition:scale 100ms ease}
+.btn[aria-busy=true]{cursor:wait}
+.qz-btn-spinner{display:inline-block;width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .75s linear infinite;flex:none}
+.qz-loading-line{display:flex;align-items:center;gap:8px;min-height:22px}
+.qz-loading-line[data-loading=true]::before{content:"";width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--brand-cobalt);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+.qz-spinner-small{width:20px;height:20px;flex:none}
+.qz-skeleton-wrap{display:grid;gap:14px;margin:16px 0}
+.qz-skeleton-status{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--text-secondary);font-size:13px;margin:4px 0}
+.qz-skeleton-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.qz-skeleton-card{min-height:150px;padding:18px;display:grid;gap:15px;align-content:center}
+.qz-skeleton-bars,.qz-admin-skeleton{display:grid;gap:12px}
+.qz-skeleton-bar{display:block;height:11px;border-radius:8px;background:linear-gradient(100deg,var(--surface-soft) 22%,var(--line) 48%,var(--surface-soft) 74%);background-size:250% 100%;animation:qz-shimmer 1.3s infinite linear}
+.qz-skeleton-bar.large{height:30px;width:50%}.qz-skeleton-bar.short{width:65%}.qz-skeleton-panel{padding:22px;min-height:170px}
+.qz-table-skeleton td{height:55px}.qz-table-skeleton .qz-skeleton-bar{min-width:30px}
+@keyframes qz-shimmer{to{background-position:-250% 0}}
+@media(max-width:780px){.qz-skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qz-skeleton-card{min-height:112px;padding:12px;gap:10px}}
+/* Focused editor: one sticky bar. Tall settings use body scroll; only short settings stick. */
+body.qz-editor-mode .topbar-wrap,body.qz-editor-mode .bottom-nav{display:none!important}
+body.qz-editor-mode .builder-main{padding-top:10px;padding-bottom:38px}
+body.qz-editor-mode .builder-main .qz-editor-bar{top:max(8px,env(safe-area-inset-top));z-index:22;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 12px;background:var(--surface);backdrop-filter:none;border-radius:16px}
+.qz-editor-context{min-width:0;display:grid;gap:3px}
+.qz-editor-context .title-line{gap:7px}
+.qz-editor-context .title-line h1{font-size:clamp(17px,2.1vw,22px);line-height:1.2}
+.qz-editor-meta{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;font-size:11px;color:var(--text-muted)}
+.qz-editor-meta span{overflow-wrap:anywhere}
+.qz-editor-meta #editor-dirty{font-size:11px;color:var(--brand-cobalt);font-weight:600}
+[data-theme=dark] .qz-editor-meta #editor-dirty{color:#93c5fd}
+body.qz-editor-mode .editor-settings{position:static;max-height:none;overflow:visible}
+@media(min-width:1024px){body.qz-editor-mode .editor-settings.qz-settings-fit{position:sticky;top:var(--qz-editor-offset);max-height:none;overflow:visible}}
+@media(max-width:639px){body.qz-editor-mode .builder-main .qz-editor-bar{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px}.qz-editor-bar #back-list{grid-column:1;grid-row:1;justify-self:start;padding:8px;white-space:nowrap}.qz-editor-bar .qz-editor-context{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);padding:6px 5px 2px}.qz-editor-bar .actions{grid-column:2;grid-row:1;flex-wrap:nowrap;gap:4px}.qz-editor-bar .actions .btn{padding:8px 9px;min-height:44px;font-size:12px}.qz-editor-bar .qz-editor-meta #editor-subtitle{display:none}.qz-editor-bar .qz-editor-meta{font-size:11px}.qz-editor-bar .title-line h1{font-size:17px}}
+@media(max-width:350px){.qz-editor-bar #back-list span{display:none}.qz-editor-bar .actions .btn{padding-inline:7px}}
+/* Mobile route arrival: navbar indicator and main content only. No intercept/delay. */
+@media(max-width:1023px){
+ .bottom-nav.qz-nav-ready{position:fixed;isolation:isolate}
+ .bottom-nav.qz-nav-ready .qz-nav-indicator{position:absolute;z-index:-1;top:6px;bottom:6px;left:0;width:0;pointer-events:none;background:var(--brand-tint);border-radius:16px;transition:transform var(--qz-motion) cubic-bezier(.18,.75,.2,1),width var(--qz-motion) ease;will-change:transform}
+ .bottom-nav.qz-nav-ready [aria-current=page]{background:transparent}
+ .qz-route-arrival{animation:qz-route-in var(--qz-motion) cubic-bezier(.2,.75,.2,1) both}
+ @keyframes qz-route-in{from{translate:var(--qz-route-x,0px) 0;opacity:.55}to{translate:0 0;opacity:1}}
+}
+@media(pointer:coarse){.btn,.icon-btn,.bottom-nav a,.bottom-nav button{min-height:44px}.icon-btn{min-width:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.qz-route-arrival{translate:none!important;opacity:1!important}}
+.qz-operation-progress{position:fixed;z-index:40;left:50%;top:max(14px,env(safe-area-inset-top));translate:-50% 0;display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 16px;box-shadow:var(--shadow);font-size:13px;max-width:calc(100% - 24px);pointer-events:none}
+/* Buttons with aria-busy not managed by QuizKuUI (runner/cert/verify). */
+.btn[aria-busy=true]:not(:has(.qz-btn-spinner))::before{content:"";display:inline-block;width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .75s linear infinite;flex:none}
+.qz-template-skeleton{min-height:160px;display:grid;gap:12px;align-content:center}
+/* Native top-layer exit transition where discrete transitions are supported; safe open-only fallback otherwise. */
+@supports (transition-behavior:allow-discrete) and (overlay:auto){
+ dialog.qz-modal{opacity:0;translate:0 8px;scale:.985;transition:opacity 200ms ease,translate 200ms ease,scale 200ms ease,display 200ms allow-discrete,overlay 200ms allow-discrete}
+ dialog.qz-modal[open]{animation:none;opacity:1;translate:0 0;scale:1}
+ @starting-style{dialog.qz-modal[open]{opacity:0;translate:0 8px;scale:.985}}
+ @media(max-width:639px){dialog.qz-modal{translate:0 28px;scale:1}@starting-style{dialog.qz-modal[open]{opacity:0;translate:0 28px;scale:1}}}
+}
+@media(prefers-reduced-motion:reduce){dialog.qz-modal{transition:none!important;animation:none!important}}
+
+/* V3: dialog chrome never overlaps its content. */
+/* Preserve geometry and flex direction even during native discrete exit.
+   Only visibility changes with [open]; never reset layout mid-animation. */
+dialog.qz-modal,.analytics-main dialog.qz-modal{display:none;flex-direction:column;height:auto;max-height:calc(100dvh - 24px);overflow:hidden;padding:0;gap:0;box-sizing:border-box}
+dialog.qz-modal[open],.analytics-main dialog.qz-modal[open]{display:flex}
+dialog.qz-modal .dialog-head.qz-context-head{position:static;flex:none;margin:0;padding:16px 22px;z-index:auto}
+dialog.qz-modal .qz-modal-body{min-height:0;flex:0 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:18px 22px;scroll-padding:12px;scrollbar-width:thin}
+dialog.qz-modal .qz-modal-body:focus-within{scrollbar-color:var(--qz-scroll-thumb) transparent}
+dialog.qz-modal .qz-modal-body:focus-within::-webkit-scrollbar-thumb{background:var(--qz-scroll-thumb)}
+dialog.qz-modal .qz-dialog-form{display:flex!important;flex-direction:column;flex:0 1 auto;min-height:0;overflow:hidden;gap:0!important;margin:0!important;padding:0}
+dialog.qz-modal .qz-dialog-form>.qz-modal-body{display:grid;align-content:start;gap:14px}
+dialog.qz-modal .qz-modal-actions{position:static;flex:none;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:0!important;padding:12px 22px 16px;border-top:1px solid var(--line);background:var(--surface)}
+dialog.qz-modal .qz-modal-actions>.btn{min-height:44px}
+dialog.qz-modal .account-details{margin:0}
+dialog.qz-modal .qz-modal-body>.muted:first-child{margin-top:0}
+dialog.qz-modal .qz-modal-body>p:last-child{margin-bottom:0}
+dialog.qz-modal .qz-toast-local{position:static;flex:none;margin:0 22px 10px}
+@media(max-width:639px){
+ dialog.qz-modal,.analytics-main dialog.qz-modal{max-height:calc(100dvh - 10px);padding:0}
+ dialog.qz-modal .dialog-head.qz-context-head{padding:13px 16px}
+ dialog.qz-modal .qz-modal-body{padding:16px}
+ dialog.qz-modal .qz-modal-actions{padding:12px 16px max(14px,env(safe-area-inset-bottom))}
+}
+@media(max-height:480px){dialog.qz-modal .dialog-head.qz-context-head{padding-block:8px}dialog.qz-modal .qz-modal-actions{padding-block:8px}}
+
+/* Login only: header, centered content, footer fit one regular viewport. */
+.qz-login-page{display:flex;flex-direction:column;min-height:100dvh}
+.qz-login-page .public-top{flex:none;padding-block:clamp(10px,1.7vh,20px)}
+.qz-login-page .public-footer{flex:none;padding-block:10px max(10px,env(safe-area-inset-bottom))}
+.qz-login-page .login-layout{flex:1 0 auto;min-height:0;padding-block:clamp(10px,2vh,22px);align-content:center}
+.qz-login-page .login-card{padding:clamp(20px,3vw,34px);min-height:0;justify-content:center}
+.qz-login-page .login-card .intro{margin-bottom:18px}
+.qz-login-page .login-aside{min-height:0;padding:clamp(24px,3.5vw,44px);gap:24px}
+.qz-login-page .login-feedback{height:62px;margin-top:4px}
+.qz-login-page .login-card .login-note{margin-top:0;padding-top:12px}
+@media(min-height:690px){
+ .qz-login-page{height:100dvh;min-height:0;overflow:hidden}
+ .qz-login-page .login-layout{flex:1 1 auto;min-height:0;overflow:auto;align-content:safe center}
+}
+@media(max-height:689px){.qz-login-page .login-aside{gap:18px}.qz-login-page .login-card{padding:20px}.qz-login-page .login-feedback{height:58px}}
+/* Mobile shell stays visible while protected content is being verified. */
+@media(max-width:1023px){
+ #auth-gate:not([hidden]){box-sizing:border-box;padding-bottom:90px}
+ .bottom-nav button:disabled{opacity:.55;cursor:default}
+}
+/* Results: full-width input; deliberate export group and compact pagination. */
+.a-response-actions .a-search{flex:1 1 200px;min-width:150px}
+.a-response-actions select{min-width:0}
+.a-response-pager{justify-content:center;gap:12px;flex-wrap:nowrap}
+.a-response-page-info{display:grid;text-align:center;gap:2px;min-width:0;line-height:1.35}
+.a-response-page-info strong{font-size:13px}
+.a-response-page-info span{font-size:12px}
+.a-response-pager>.btn{display:grid;place-items:center;flex:0 0 44px;width:44px;min-height:44px;padding:8px}
+.a-response-pager>.btn svg{width:18px;height:18px}
+@media(max-width:639px){
+ .a-response-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .a-response-actions>.a-search,.a-response-actions>select{grid-column:1/-1;width:100%;min-width:0}
+ .a-response-actions>.btn,.a-response-actions>a{width:100%;min-width:0;justify-content:center;white-space:normal;text-align:center}
+ .a-response-actions>:last-child:nth-child(5){grid-column:1/-1}
+}
+/* Builder: the disclosure never changes the first action row. */
+.builder-compact-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.builder-compact-actions>.btn-primary{grid-row:1;grid-column:1;justify-self:start}
+.builder-compact-actions>.builder-more-button{grid-row:1;grid-column:2;justify-self:end;margin:0}
+dialog.qz-modal .qz-modal-actions[hidden]{display:none!important}
+
+/* V4: only the layout is cached. Actual navigation/auth/data stay separate. */
+.qz-nav-admin-placeholder{display:none!important}
+html[data-qz-route-phase=cached][data-qz-route-role=super_admin] .bottom-nav .qz-nav-admin-placeholder{display:flex!important;opacity:.85;cursor:default}
+.qz-route-skeleton{display:none}
+.qz-gate-message{display:grid;justify-items:center;gap:14px;text-align:center}
+html[data-qz-route-phase=cached] #auth-gate:not([hidden]){display:block;min-height:100dvh;padding:0;justify-items:stretch}
+html[data-qz-route-phase=cached] #auth-gate .qz-gate-message{display:none}
+html[data-qz-route-phase=cached] #auth-gate .qz-route-skeleton{display:block;text-align:start}
+.qz-route-skeleton-top{padding-top:12px}
+.qz-route-topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 20px;border-radius:24px;height:65px}
+.qz-route-topbar .qz-skeleton-bar:nth-child(1){width:90px;height:19px}
+.qz-route-topbar .qz-skeleton-bar:nth-child(2){width:35%}
+.qz-route-topbar .qz-skeleton-bar:nth-child(3){width:36px;height:36px;border-radius:50%}
+.qz-route-status{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:13px}
+.qz-route-status .spinner{flex:none}
+.qz-route-visuals{display:grid;gap:16px;margin-top:20px}
+.qz-route-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:20px}
+.qz-route-filters>div{display:grid;gap:9px;min-width:0}
+.qz-route-field{height:40px;border-radius:12px}
+.qz-route-table{display:grid;gap:16px}
+.qz-route-table>div{display:grid;grid-template-columns:1.5fr 1fr .8fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;min-height:34px}
+.qz-route-chart{display:grid;gap:15px;align-content:start}
+.qz-route-chart-area{height:140px;border-radius:12px;background:repeating-linear-gradient(to bottom,transparent 0 33px,var(--line) 33px 34px);border-bottom:1px solid var(--line)}
+.qz-route-builder-cards{display:none}
+@media(max-width:900px){.qz-route-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:10px}}
+@media(max-width:639px){
+ .qz-route-builder-cards{display:grid;grid-template-columns:1fr;gap:12px}
+ .qz-route-builder-table{display:none}
+ .qz-route-skeleton-top .qz-route-topbar{height:55px;padding:10px 15px}
+}
+/* Filter actions occupy the full available grid row on mobile; single actions span full width. */
+@media(max-width:900px){
+ .analytics-main .analytics-filter-actions{display:grid;grid-column:1/-1;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;width:100%;align-items:stretch}
+ .analytics-main .analytics-filter-actions>.btn{width:100%;min-width:0;min-height:44px;white-space:normal;padding-inline:10px}
+}
+@media(max-width:700px){
+ .admin-filters>button[type=submit]{width:100%;min-height:44px}
+}
+@media(max-width:639px){
+ .builder-main #list-filter-toolbar.builder-filters-open>#clear-filters{grid-column:1/-1;justify-self:stretch;width:100%;min-height:44px}
+}
+@media(max-width:340px){.analytics-main .analytics-filter-actions{grid-template-columns:1fr}}
+
+/* V5: a single arrival motion, fixed shell, and no touch-scale on tab icons. */
+@media(max-width:1023px){
+ /* Clip transitional horizontal overflow without introducing a scroll container
+    (the fixed navbar remains outside the animated content). */
+ #protected-app,#auth-gate{overflow-x:clip}
+ .bottom-nav{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));min-height:66px;transition:none;animation:none}
+ .bottom-nav a:active,.bottom-nav button:active{scale:1;transition:none}
+ .bottom-nav a,.bottom-nav button{white-space:nowrap;min-height:52px}
+ .bottom-nav.qz-nav-ready .qz-nav-indicator{transition:none;will-change:auto}
+ /* If the document paints before polish.js, keep the old pill in its original
+    position rather than flashing the destination and then jumping backwards. */
+ @media(prefers-reduced-motion:no-preference){
+  html[data-qz-motion-from] .bottom-nav:not(.qz-nav-ready) [aria-current=page]{background:transparent}
+  html[data-qz-motion-from="dashboard.html"] .bottom-nav:not(.qz-nav-ready) a[href="dashboard.html"],
+  html[data-qz-motion-from="builder.html"] .bottom-nav:not(.qz-nav-ready) a[href="builder.html"],
+  html[data-qz-motion-from="results.html"] .bottom-nav:not(.qz-nav-ready) a[href="results.html"],
+  html[data-qz-motion-from="super-admin.html"] .bottom-nav:not(.qz-nav-ready) [href="super-admin.html"],
+  html[data-qz-motion-from="super-admin.html"] .bottom-nav:not(.qz-nav-ready) [data-qz-route="super-admin.html"]{background:var(--brand-tint)}
+  .qz-route-arrival{animation:qz-route-in-v5 200ms cubic-bezier(.22,.68,.3,1) both}
+  @keyframes qz-route-in-v5{from{translate:var(--qz-route-x,0px) 0;opacity:.86}to{translate:0 0;opacity:1}}
+ }
+}
+
+/* V5: matching analytics filters in both Admin panels. */
+.admin-filters label{color:var(--text-secondary);font-weight:600;font-size:13px;gap:7px}
+.admin-filters input,.admin-filters select{display:block;box-sizing:border-box;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft);color:var(--text);font:500 13px var(--font-body);padding:9px 12px}
+.admin-filters select{cursor:pointer}
+.admin-filters input:focus,.admin-filters select:focus{border-color:var(--brand-cobalt);outline:2px solid var(--focus);outline-offset:1px;background:var(--surface)}
+.admin-filter-actions{display:flex;align-items:end;gap:8px;min-width:0}
+.admin-filter-actions>.btn{min-height:44px;white-space:nowrap}
+@media(max-width:700px){
+ .admin-filters .admin-filter-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;width:100%;align-items:stretch}
+ .admin-filters .admin-filter-actions>.btn{grid-column:auto;width:100%;min-width:0;min-height:44px;white-space:normal;padding-inline:10px}
+}
+@media(max-width:340px){.admin-filters .admin-filter-actions{grid-template-columns:1fr}}
+
+/* V6 — shared functional action shape. Navigation, status pills and icon-only
+   controls keep their own shapes. All pages load this sheet last. */
+:root{--qz-action-radius:12px}
+body .btn:not(.icon-btn):not(.nav-link),
+body .builder-main .builder-compact-actions>.btn,
+body .builder-main .tile-actions .btn,
+body .analytics-main .a-dimension-pager .btn{border-radius:var(--qz-action-radius)}
+/* V6 — a single adaptive native top-layer sheet for mobile Builder actions. */
+dialog.qz-action-sheet{display:none;flex-direction:column;position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;height:auto;max-height:calc(100dvh - 12px);padding:0 0 max(12px,env(safe-area-inset-bottom));gap:0;overflow:hidden;box-sizing:border-box;border:1px solid var(--line);border-radius:28px 28px 0 0;color:var(--text);background:var(--surface);box-shadow:var(--shadow)}
+dialog.qz-action-sheet[open]{display:flex;animation:qz-action-sheet-in 200ms cubic-bezier(.22,.68,.3,1) both}
+dialog.qz-action-sheet::backdrop{background:#0f172a66;backdrop-filter:blur(3px)}
+@keyframes qz-action-sheet-in{from{translate:0 24px;opacity:.75}to{translate:0 0;opacity:1}}
+.qz-sheet-grip{display:grid;place-items:center;height:28px;flex:none;touch-action:none;cursor:grab}
+.qz-sheet-grip>span{height:4px;width:38px;border-radius:8px;background:var(--text-muted);opacity:.5}
+.qz-sheet-head{display:flex;align-items:center;gap:12px;justify-content:space-between;flex:none;padding:0 18px 12px;border-bottom:1px solid var(--line)}
+.qz-sheet-heading{min-width:0;flex:1}
+.qz-sheet-heading h2{font-size:clamp(18px,4.5vw,22px);overflow-wrap:anywhere}
+.qz-sheet-heading p{margin-top:3px}
+.qz-sheet-head .icon-btn{flex:none;width:44px;height:44px}
+.qz-sheet-list{display:grid;gap:4px;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:0 1 auto;padding:10px 14px 4px}
+.qz-sheet-action{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:7px 9px;border:0;border-radius:12px;background:transparent;color:var(--text);font:600 14px var(--font-body);text-align:start;cursor:pointer}
+.qz-sheet-action:hover,.qz-sheet-action:focus-visible{background:var(--surface-soft)}
+.qz-sheet-action-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:11px;background:var(--surface-soft);color:var(--text-secondary)}
+.qz-sheet-action-icon svg{width:21px;height:21px}
+.qz-sheet-action-label{flex:1;min-width:0;overflow-wrap:anywhere}
+.qz-sheet-chevron{color:var(--text-muted);font-size:21px;line-height:1}
+.qz-sheet-action.tone-cyan{color:#0891b2}.qz-sheet-action.tone-cyan .qz-sheet-action-icon{color:inherit;background:#06b6d41a}
+.qz-sheet-action.tone-amber{color:#b45309}.qz-sheet-action.tone-amber .qz-sheet-action-icon{color:inherit;background:#f59e0b1a}
+.qz-sheet-action.tone-red{color:var(--danger)}.qz-sheet-action.tone-red .qz-sheet-action-icon{color:inherit;background:var(--danger-bg)}
+.qz-sheet-action.tone-green{color:var(--positive)}.qz-sheet-action.tone-green .qz-sheet-action-icon{color:inherit;background:var(--positive-bg)}
+[data-theme=dark] .qz-sheet-action.tone-cyan{color:#67e8f9}
+[data-theme=dark] .qz-sheet-action.tone-amber{color:#fcd34d}
+@supports (transition-behavior:allow-discrete) and (overlay:auto){
+ dialog.qz-action-sheet{opacity:0;translate:0 24px;transition:opacity 200ms ease-out,translate 200ms ease-out,display 200ms allow-discrete,overlay 200ms allow-discrete}
+ dialog.qz-action-sheet[open]{animation:none;opacity:1;translate:0 0}
+ @starting-style{dialog.qz-action-sheet[open]{opacity:0;translate:0 24px}}
+ dialog.qz-action-sheet.qz-sheet-handoff{transition:none!important;animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){dialog.qz-action-sheet{animation:none!important;transition:none!important;translate:none!important}}
+
+/* Tahap 7 V7 — response table: stable column geometry & accessible actions */
+.a-response-table table{min-width:760px;table-layout:auto}
+.a-response-table th,.a-response-table td{vertical-align:middle}
+.a-response-table .a-response-person{min-width:132px}
+.a-response-table .a-response-form{min-width:146px}
+.a-response-table .a-response-time{min-width:138px;white-space:nowrap;overflow-wrap:normal}
+.a-response-table .a-response-score{min-width:85px;white-space:nowrap;overflow-wrap:normal}
+.a-response-table .a-response-status{min-width:116px;overflow-wrap:normal;word-break:normal}
+.a-response-table .a-response-action{width:68px;min-width:68px;text-align:center;white-space:nowrap;overflow-wrap:normal}
+.a-response-table .a-response-action-btn.btn{display:inline-grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;vertical-align:middle}
+.a-response-table .a-response-action-btn .a-btn-icon{width:20px;height:20px;flex:none}
+.a-response-table .a-response-detail{color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe}
+.a-response-table .a-response-review{color:#92400e;background:#fffbeb;border-color:#fde68a}
+.a-response-table .a-response-detail:hover{background:#dbeafe}
+.a-response-table .a-response-review:hover{background:#fef3c7}
+.a-response-table .a-response-action-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+[data-theme="dark"] .a-response-table .a-response-detail{color:#93c5fd;background:#172d4b;border-color:#27476d}
+[data-theme="dark"] .a-response-table .a-response-review{color:#fcd34d;background:#3d2e16;border-color:#685023}
+[data-theme="dark"] .a-response-table .a-response-detail:hover{background:#203b60}
+[data-theme="dark"] .a-response-table .a-response-review:hover{background:#51401e}
+@media(max-width:639px){
+ .a-response-actions-dashboard>a{grid-column:1/-1}
+}
+
+/* Tahap 7 V9 — compact native table with shared column alignment */
+.a-form-table{container-name:qz-form-list;container-type:inline-size;min-width:0;width:100%}
+.a-form-table table{width:100%;min-width:760px;table-layout:auto;border-collapse:collapse}
+.a-form-table th,.a-form-table td{vertical-align:middle;text-align:center}
+.a-form-table .a-form-col-title{min-width:145px;text-align:left;overflow-wrap:anywhere;word-break:normal;font-weight:600}
+.a-form-table .a-form-col-title>.a-form-cell-value{display:block;line-height:1.45}
+.a-form-table .a-form-col-owner,.a-form-table .a-form-col-category{min-width:120px}
+.a-form-table .a-form-col-status{min-width:134px;white-space:nowrap;overflow-wrap:normal}
+.a-form-table .a-form-col-count>.a-form-cell-value{display:block;line-height:1.4}
+.a-form-table .a-form-col-count{min-width:80px;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+.a-form-table .a-form-col-action{width:68px;min-width:68px;text-align:center;white-space:nowrap;overflow-wrap:normal}
+.a-form-table .a-form-status{white-space:nowrap;overflow-wrap:normal;word-break:normal;display:flex;width:max-content;margin-inline:auto;flex:none;justify-content:center;vertical-align:middle}
+.a-form-table .a-form-creator-inline,.a-form-table .a-form-status-short{display:none}
+.a-form-table .a-form-creator-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.a-form-table .a-form-analytics-action.btn{display:grid;place-items:center;margin-inline:auto;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;vertical-align:middle;color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe}
+.a-form-table .a-form-analytics-action.btn .a-btn-icon{display:block;width:20px;height:20px;flex:none}
+.a-form-table .a-form-analytics-action.btn:hover{background:#dbeafe}
+.a-form-table .a-form-analytics-action.btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+[data-theme="dark"] .a-form-table .a-form-analytics-action.btn{color:#93c5fd;background:#172d4b;border-color:#27476d}
+[data-theme="dark"] .a-form-table .a-form-analytics-action.btn:hover{background:#203b60}
+.analytics-main .a-survey-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
+.analytics-main .a-survey-controls>select{width:100%;min-height:44px}
+.a-survey-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.a-survey-actions>.btn{width:100%;min-width:0;min-height:44px;justify-content:center;text-align:center;white-space:normal;padding-inline:10px}
+.a-survey-actions>.btn:only-child{grid-column:1/-1}
+.analytics-main .a-map-controls select{min-height:44px}
+@media(max-width:900px){
+ /* Creator has five visible fields: category full, form/status and date pairs. */
+ .analytics-main .analytics-filters>label[data-super-only][hidden]+label{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .admin-filters.audit-filters{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+ .admin-filters.audit-filters>label{width:100%;grid-column:1/-1}
+}
+@media(max-width:639px){
+ .analytics-main .a-map-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+ .analytics-main .a-map-controls>select{width:100%;min-height:44px}
+ .analytics-main .a-map-controls>label{min-width:0;display:flex;gap:8px;align-items:center}
+ .analytics-main .a-map-controls>label input{flex:none}
+ .analytics-main .a-map-controls>.quiet{width:100%;overflow-wrap:normal}
+ /* Expanded builder filters use pairs; the search+filter-toggle stays its own row. */
+ .builder-main #list-filter-toolbar.builder-filters-open{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .builder-main #list-filter-toolbar.builder-filters-open>.builder-filter:not(.search-field){grid-column:auto}
+ .builder-main #list-filter-toolbar.builder-filters-open>.search-field{grid-column:1}
+ .builder-main #list-filter-toolbar.builder-filters-open>.builder-filter-toggle{justify-self:stretch;justify-content:center}
+ .builder-main #list-filter-toolbar.builder-filters-open:has(>[data-super-only][hidden])>.builder-filter:has(>#filter-category){grid-column:1/-1}
+}
+@media(max-width:340px){
+ .a-survey-actions{grid-template-columns:minmax(0,1fr)}
+}
+/* Shared mobile field height across Dashboard, Hasil, Builder and Admin. */
+@media(max-width:639px){
+ .analytics-main .analytics-filters select,.analytics-main .analytics-filters input:not([type=checkbox]):not([type=radio]),
+ .analytics-main .a-response-actions select,.analytics-main .a-response-actions .a-search,
+ .builder-main #list-filter-toolbar .builder-filter input,.builder-main #list-filter-toolbar .builder-filter select,
+ .builder-main #list-filter-toolbar .builder-filter-toggle{min-height:44px}
+}
+
+/* Unified analytics card empty states (not an error or loading state). */
+.a-panel-empty.a-empty{display:grid;justify-items:center;align-content:center;gap:8px;min-height:152px;padding:20px 14px;text-align:center;opacity:1}
+.a-panel-empty-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#2563eb;background:#eaf1ff}
+.a-panel-empty-icon .a-btn-icon{width:22px;height:22px;flex:none}
+.a-panel-empty-title{color:var(--text);font-size:14px;line-height:1.4;font-weight:650}
+.a-panel-empty-caption{max-width:30ch;color:var(--text-secondary);font-size:12px;line-height:1.55;margin:0;overflow-wrap:anywhere}
+[data-theme="dark"] .a-panel-empty-icon{background:#203553;color:#93c5fd}
+.a-other-list .a-panel-empty{min-height:100px;padding:14px 10px}
+
+/* The available panel width, rather than a hard-coded percentage, chooses the compact mode. */
+@container qz-form-list (max-width:759px){
+ .a-form-table table{min-width:0;width:100%;table-layout:auto}
+ .a-form-table th,.a-form-table td{padding:10px 4px;text-align:center;vertical-align:middle}
+ .a-form-table th{font-size:11px}
+ .a-form-table .a-form-col-title{width:auto;min-width:0;text-align:left;font-size:13px;overflow-wrap:anywhere;word-break:normal}
+ .a-form-table th.a-form-col-title{font-size:11px}
+ .a-form-table .a-form-col-owner,.a-form-table .a-form-col-category{display:none}
+ .a-form-table .a-form-col-count,.a-form-table .a-form-col-status{width:1%;min-width:0;white-space:nowrap;text-align:center}
+ .a-form-table .a-form-col-action{width:52px;min-width:52px;text-align:center;white-space:nowrap}
+ .a-form-table .a-form-col-count .a-form-cell-value{display:block;font-weight:600;font-size:12px;line-height:1.4}
+ .a-form-table .a-form-status{font-size:11px;padding:4px 6px;border-radius:8px}
+ .a-form-table .a-form-status-full{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .a-form-table .a-form-status-short{display:inline}
+ .a-form-table .a-form-creator-inline{display:flex;position:relative;align-items:flex-start;gap:4px;margin-top:4px;color:var(--text-secondary);font-size:11px;font-weight:400;line-height:1.4;text-align:left;min-width:0}
+ .a-form-table .a-form-creator-inline .a-btn-icon{display:block;width:13px;height:13px;flex:0 0 13px;margin-top:1px}
+ .a-form-table .a-form-creator-name{min-width:0;overflow-wrap:anywhere}
+}
+@supports not (container-type:inline-size){
+ @media(max-width:900px){
+ .a-form-table table{min-width:0;width:100%;table-layout:auto}
+ .a-form-table th,.a-form-table td{padding:10px 4px;text-align:center;vertical-align:middle}
+ .a-form-table th{font-size:11px}
+ .a-form-table .a-form-col-title{width:auto;min-width:0;text-align:left;font-size:13px;overflow-wrap:anywhere;word-break:normal}
+ .a-form-table th.a-form-col-title{font-size:11px}
+ .a-form-table .a-form-col-owner,.a-form-table .a-form-col-category{display:none}
+ .a-form-table .a-form-col-count,.a-form-table .a-form-col-status{width:1%;min-width:0;white-space:nowrap;text-align:center}
+ .a-form-table .a-form-col-action{width:52px;min-width:52px;text-align:center;white-space:nowrap}
+ .a-form-table .a-form-col-count .a-form-cell-value{display:block;font-weight:600;font-size:12px;line-height:1.4}
+ .a-form-table .a-form-status{font-size:11px;padding:4px 6px;border-radius:8px}
+ .a-form-table .a-form-status-full{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .a-form-table .a-form-status-short{display:inline}
+ .a-form-table .a-form-creator-inline{display:flex;position:relative;align-items:flex-start;gap:4px;margin-top:4px;color:var(--text-secondary);font-size:11px;font-weight:400;line-height:1.4;text-align:left;min-width:0}
+ .a-form-table .a-form-creator-inline .a-btn-icon{display:block;width:13px;height:13px;flex:0 0 13px;margin-top:1px}
+ .a-form-table .a-form-creator-name{min-width:0;overflow-wrap:anywhere}
+ }
+}
+
+/* Tahap 7 V10 — bilingual preference controls */
+.qz-language-switch.btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:44px;min-height:44px;padding:7px 9px;border-radius:12px;font-weight:650;white-space:nowrap;flex:none}
+.qz-language-switch .icon{width:14px;height:14px;flex:none}
+.qz-language-section{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line);margin-top:12px}
+.qz-language-title{display:flex;align-items:center;gap:10px;min-width:0}
+.qz-language-title>.icon{width:20px;height:20px;color:var(--text-secondary);flex:none}
+.qz-language-title strong{font-size:14px}
+.qz-language-title p{font-size:12px;margin:2px 0 0}
+.qz-language-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--surface-soft);border:1px solid var(--line);padding:4px;border-radius:12px}
+.qz-language-options>.btn{width:100%;min-width:0;min-height:44px;padding:8px;justify-content:center;border:1px solid transparent;background:transparent;color:var(--text-secondary)}
+.qz-language-options>.btn.qz-language-selected{color:var(--brand-cobalt);border-color:var(--line);background:var(--surface)}
+@media(max-width:480px){
+ .public-top .top-actions,.runner-brandbar .top-actions{gap:5px;flex-wrap:nowrap}
+ .public-top .top-actions>.btn:not(.qz-language-switch){min-width:0;padding-inline:9px;white-space:nowrap}
+ .public-top .brand{gap:5px;min-width:0}
+ .public-top .brand-mark{flex:none}
+}
