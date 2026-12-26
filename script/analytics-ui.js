@@ -33,7 +33,7 @@ function workspaceEmpty(kind){const p=E('section','card a-workspace-state'),icon
  else if(kind==='error'){icon.replaceChildren(svgIcon('refresh'));p.append(E('h2','',qzT('Data belum dapat dimuat')),E('p','',qzT('Periksa koneksi dan coba muat ulang.')),btn(qzT('Coba lagi'),()=>refresh(true),true))}
  else{p.append(E('h2','',qzT('Belum ada form')),E('p','',qzT('Buat kuis atau survei pertama. Analitik respons akan muncul ketika peserta mulai mengisi.')));const a=link(qzT('Buka Builder'),'builder.html');a.classList.add('btn-primary');p.append(a)}return p}
 const filterIds=['owner','category','form','status','from','to','apply','reset','refresh'];
-function setLoading(active){for(const id of filterIds)$('a-'+id).disabled=active;$('a-content').setAttribute('aria-busy',String(active));if(active)$('a-content').replaceChildren(loadingPanel())}
+function setLoading(active){for(const id of filterIds)$('a-'+id).disabled=active;$('a-content').setAttribute('aria-busy',String(active));if(active){stopOverviewFit();$('a-content').replaceChildren(loadingPanel())}}
 let initialParams=new URLSearchParams(location.search),firstLoad=true,initialApplied=false;
 async function refresh(reloadMeta=false){if(busy||!db)return false;busy=true;cross={};page=0;formPage=0;creatorPage=0;mapLoaded=false;latest=false;metric='responses';if(map){map.remove();map=null}state(qzT('Memuat data Supabase…'));setLoading(true);
  try{
@@ -230,20 +230,100 @@ function formList(rr){
  }
  list.append(ft,pager);update();return list
 }
-function creatorPanel(rr){const p=panel(qzT('Kreator'),qzT('Kontribusi berdasarkan filter aktif.'));p.classList.add('a-creator-panel');const audit=link(qzT('Admin & audit'),'super-admin.html#audit-log');audit.prepend(svgIcon('audit'));p.querySelector('.a-head').append(audit);const formCounts=new Map(),responseCounts=new Map();for(const f of scope){const m=formCounts.get(f.owner_id)||{total:0,quiz:0,survey:0};m.total++;if(f.mode==='quiz')m.quiz++;else if(f.mode==='survey')m.survey++;formCounts.set(f.owner_id,m)}for(const r of rr)responseCounts.set(r.owner_id,(responseCounts.get(r.owner_id)||0)+1);const creators=owners.filter(o=>formCounts.has(o.id)).map(o=>({...o,forms:formCounts.get(o.id).total,quiz:formCounts.get(o.id).quiz,survey:formCounts.get(o.id).survey,responses:responseCounts.get(o.id)||0})).sort((a,b)=>b.responses-a.responses||b.forms-a.forms||String(a.full_name).localeCompare(String(b.full_name)));
- if(!creators.length){empty(p,qzT('Coba ubah filter untuk melihat kreator lain.'),qzT('Belum ada kreator'),'people');return p}const overview=E('div','a-creator-summary');const summary=(label,value)=>{const d=E('div');d.append(E('span','',label),E('strong','',M.fmt(value)));return d};const allMix=formMix(scope),formSummary=summary('Form',allMix.total);formSummary.append(E('span','a-creator-summary-mix',M.fmt(allMix.quiz)+qzT(' kuis · ')+M.fmt(allMix.survey)+qzT(' survei')));overview.append(summary(qzT('Kreator'),creators.length),formSummary,summary(qzT('Respons'),rr.length));p.append(overview);const list=E('div','a-creator-list'),pager=E('div','a-pager a-creator-pager'),size=5;
- function update(){const pages=Math.ceil(creators.length/size);creatorPage=Math.max(0,Math.min(creatorPage,pages-1));const first=creatorPage*size;list.replaceChildren();pager.replaceChildren();for(const [i,o] of creators.slice(first,first+size).entries()){const item=E('article','a-creator-item'),avatar=E('span','a-creator-avatar',String(o.full_name||qzT('Kreator')).trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase());avatar.dataset.tone=String((first+i)%4);avatar.setAttribute('aria-hidden','true');const main=E('div','a-creator-main'),heading=E('div','a-creator-name');heading.append(E('strong','',o.full_name||qzT('Kreator')),E('span','a-creator-role',o.role==='super_admin'?'Super Admin':qzT('Kreator')));if($('a-owner').value===o.id)heading.append(E('span','status-pill '+(o.active?'success':'neutral'),o.active?qzT('Aktif'):qzT('Nonaktif')));const pct=rr.length?o.responses/rr.length*100:0,track=E('div','a-creator-progress'),bar=E('span');bar.style.width=pct+'%';track.append(bar);track.setAttribute('role','meter');track.setAttribute('aria-label',qzT('Kontribusi respons ')+o.full_name);track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(Math.round(pct)));const breakdown=E('div','a-creator-mode-counts');breakdown.append(E('span','a-creator-mode-quiz',M.fmt(o.quiz)+qzT(' kuis')),E('span','a-creator-mode-survey',M.fmt(o.survey)+qzT(' survei')));main.append(heading,E('span','a-creator-meta',M.fmt(o.forms)+qzT(' form · ')+M.fmt(o.responses)+qzT(' respons')),breakdown,track);const share=E('div','a-creator-share');share.append(E('strong','',M.fmt(pct)+'%'),E('span','',qzT('respons')));item.append(avatar,main,share);list.append(item)}if(pages>1){const actions=E('div','a-actions'),prev=iconBtn(qzT('Sebelumnya'),()=>{creatorPage--;update()},'left'),next=iconBtn(qzT('Berikutnya'),()=>{creatorPage++;update()},'right');prev.disabled=creatorPage===0;next.disabled=creatorPage===pages-1;const label=E('span','a-page-index',(creatorPage+1)+' / '+pages);label.setAttribute('aria-live','polite');actions.append(prev,label,next);pager.append(E('span','quiet',(first+1)+'–'+Math.min(first+size,creators.length)+' dari '+creators.length+qzT(' kreator')),actions)}}
+function creatorPanel(rr){const p=panel(qzT('Akun & kontribusi'),qzT('Total akun terdaftar. Kontribusi mengikuti filter aktif.'));p.classList.add('a-creator-panel');const audit=link(qzT('Admin & audit'),'super-admin.html#audit-log');audit.prepend(svgIcon('audit'));p.querySelector('.a-head').append(audit);const formCounts=new Map(),responseCounts=new Map();for(const f of scope){const m=formCounts.get(f.owner_id)||{total:0,quiz:0,survey:0};m.total++;if(f.mode==='quiz')m.quiz++;else if(f.mode==='survey')m.survey++;formCounts.set(f.owner_id,m)}for(const r of rr)responseCounts.set(r.owner_id,(responseCounts.get(r.owner_id)||0)+1);const ownerFilter=$('a-owner').value;const creators=owners.filter(o=>!ownerFilter||o.id===ownerFilter).map(o=>{const count=formCounts.get(o.id)||{total:0,quiz:0,survey:0};return {...o,forms:count.total,quiz:count.quiz,survey:count.survey,responses:responseCounts.get(o.id)||0}}).sort((a,b)=>b.responses-a.responses||b.forms-a.forms||String(a.full_name).localeCompare(String(b.full_name)));
+ if(!creators.length){empty(p,qzT('Coba ubah filter untuk melihat akun lain.'),qzT('Belum ada akun'),'people');return p}const overview=E('div','a-creator-summary');const summary=(label,value)=>{const d=E('div');d.append(E('span','',label),E('strong','',M.fmt(value)));return d};const allMix=formMix(scope),formSummary=summary('Form',allMix.total);formSummary.append(E('span','a-creator-summary-mix',M.fmt(allMix.quiz)+qzT(' kuis · ')+M.fmt(allMix.survey)+qzT(' survei')));overview.append(summary(qzT('Total akun'),owners.length),formSummary,summary(qzT('Respons'),rr.length));p.append(overview);const list=E('div','a-creator-list'),pager=E('div','a-pager a-creator-pager'),size=3;
+ function update(){const pages=Math.ceil(creators.length/size);creatorPage=Math.max(0,Math.min(creatorPage,pages-1));const first=creatorPage*size;list.replaceChildren();pager.replaceChildren();for(const [i,o] of creators.slice(first,first+size).entries()){const item=E('article','a-creator-item'),avatar=E('span','a-creator-avatar',String(o.full_name||qzT('Kreator')).trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase());avatar.dataset.tone=String((first+i)%4);avatar.setAttribute('aria-hidden','true');const main=E('div','a-creator-main'),heading=E('div','a-creator-name');heading.append(E('strong','',o.full_name||qzT('Kreator')),E('span','a-creator-role',o.role==='super_admin'?'Super Admin':qzT('Kreator')));heading.append(E('span','status-pill '+(o.active?'success':'neutral'),o.active?qzT('Aktif'):qzT('Nonaktif')));const pct=rr.length?o.responses/rr.length*100:0,track=E('div','a-creator-progress'),bar=E('span');bar.style.width=pct+'%';track.append(bar);track.setAttribute('role','meter');track.setAttribute('aria-label',qzT('Kontribusi respons ')+o.full_name);track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(Math.round(pct)));const breakdown=E('div','a-creator-mode-counts');breakdown.append(E('span','a-creator-mode-quiz',M.fmt(o.quiz)+qzT(' kuis')),E('span','a-creator-mode-survey',M.fmt(o.survey)+qzT(' survei')));main.append(heading,E('span','a-creator-meta',M.fmt(o.forms)+qzT(' form · ')+M.fmt(o.responses)+qzT(' respons')),breakdown,track);const share=E('div','a-creator-share');share.append(E('strong','',M.fmt(pct)+'%'),E('span','',qzT('respons')));item.append(avatar,main,share);list.append(item)}if(pages>1){const actions=E('div','a-actions'),prev=iconBtn(qzT('Sebelumnya'),()=>{creatorPage--;update()},'left'),next=iconBtn(qzT('Berikutnya'),()=>{creatorPage++;update()},'right');prev.disabled=creatorPage===0;next.disabled=creatorPage===pages-1;const label=E('span','a-page-index',(creatorPage+1)+' / '+pages);label.setAttribute('aria-live','polite');actions.append(prev,label,next);pager.append(E('span','quiet',(first+1)+'–'+Math.min(first+size,creators.length)+qzT(' dari ')+creators.length+qzT(' akun')),actions)}}
  p.append(list,pager);update();return p}
-function overviewResponsePanel(items){
- const p=panel(qzT('Respons per form'),qzT('Urut jumlah respons'));p.classList.add('a-overview-responses');const list=E('div','a-overview-form-bars'),pager=E('div','a-pager a-overview-chart-pager');let current=0;const size=5,maximum=Math.max(1,...items.map(x=>x.value));
- function update(){const pages=Math.ceil(items.length/size);current=Math.max(0,Math.min(current,pages-1));list.replaceChildren();pager.replaceChildren();if(!items.length){empty(list,qzT('Coba ubah filter untuk melihat form lain.'),qzT('Belum ada form'),'forms');return}for(const x of items.slice(current*size,(current+1)*size)){const item=E('div','a-overview-form-bar'),head=E('div','a-overview-form-label'),track=E('div','a-track'),fill=E('div','a-fill');head.append(E('span','',x.label),E('strong','',M.fmt(x.value)));fill.style.width=x.value/maximum*100+'%';track.append(fill);item.append(head,track);list.append(item)}
- if(pages>1){const prev=btn('',()=>{current--;update()}),next=btn('',()=>{current++;update()});prev.classList.add('a-chart-page-button');next.classList.add('a-chart-page-button');prev.append(svgIcon('left'));next.append(svgIcon('right'));prev.title=qzT('Sebelumnya');next.title=qzT('Berikutnya');prev.setAttribute('aria-label',qzT('Respons per form: sebelumnya'));next.setAttribute('aria-label',qzT('Respons per form: berikutnya'));prev.disabled=current===0;next.disabled=current===pages-1;const label=E('span','quiet',(current+1)+' / '+pages);label.setAttribute('aria-live','polite');pager.append(prev,label,next)}}
- p.append(list,pager);update();return p}
+// Greedy pages using measured row heights, including grid gaps and pager space.
+// A single unusually tall title gets its own page rather than being clipped.
+function fitOverviewPages(heights,available,gap,pagerHeight){
+ if(!heights.length)return [];
+ const total=heights.reduce((a,h)=>a+h,0)+gap*Math.max(0,heights.length-1);
+ if(total<=available)return [[0,heights.length]];
+ const budget=Math.max(0,available-pagerHeight),pages=[];let first=0,used=0;
+ for(let i=0;i<heights.length;i++){
+  const next=used+(i>first?gap:0)+heights[i];
+  if(i>first&&next>budget){pages.push([first,i]);first=i;used=heights[i]}else used=next;
+ }
+ pages.push([first,heights.length]);return pages;
+}
+let overviewFitCleanup=null;
+function stopOverviewFit(){overviewFitCleanup?.();overviewFitCleanup=null}
+function overviewResponsePanel(items,creator=null){
+ const p=panel(qzT('Respons per form'),qzT('Urut jumlah respons'));p.classList.add('a-overview-responses');
+ const list=E('div','a-overview-form-bars'),pager=E('div','a-pager a-overview-chart-pager'),maximum=items.reduce((max,x)=>Math.max(max,x.value),1);
+ const fallback=()=>Array.from({length:Math.ceil(items.length/5)},(_,i)=>[i*5,Math.min(items.length,(i+1)*5)]);
+ let ranges=fallback(),current=0;
+ function makeRow(x){
+  const item=E('div','a-overview-form-bar'),head=E('div','a-overview-form-label'),track=E('div','a-track'),fill=E('div','a-fill');
+  head.append(E('span','',x.label),E('strong','',M.fmt(x.value)));fill.style.width=x.value/maximum*100+'%';track.append(fill);item.append(head,track);return item;
+ }
+ function drawPager(target,index,count,prevPage,nextPage){
+  target.replaceChildren();if(count<=1)return;
+  const prev=btn('',prevPage),next=btn('',nextPage);prev.classList.add('a-chart-page-button');next.classList.add('a-chart-page-button');
+  prev.append(svgIcon('left'));next.append(svgIcon('right'));prev.title=qzT('Sebelumnya');next.title=qzT('Berikutnya');
+  prev.setAttribute('aria-label',qzT('Respons per form: sebelumnya'));next.setAttribute('aria-label',qzT('Respons per form: berikutnya'));prev.disabled=index===0;next.disabled=index===count-1;
+  const label=E('span','quiet',(index+1)+' / '+count);label.setAttribute('aria-live','polite');target.append(prev,label,next);
+ }
+ function update(){
+  current=Math.max(0,Math.min(current,ranges.length-1));list.replaceChildren();pager.replaceChildren();
+  if(!items.length){empty(list,qzT('Coba ubah filter untuk melihat form lain.'),qzT('Belum ada form'),'forms');return}
+  const [first,end]=ranges[current];for(const x of items.slice(first,end))list.append(makeRow(x));
+  drawPager(pager,current,ranges.length,()=>{current--;update()},()=>{current++;update()});
+ }
+ function applyRanges(next){
+  if(JSON.stringify(next)===JSON.stringify(ranges))return;
+  const anchor=ranges[current]?.[0]||0;ranges=next;current=Math.max(0,ranges.findIndex(([first,end])=>first<=anchor&&anchor<end));update();
+ }
+ p.append(list,pager);update();
+ // Only measure when the account panel shares the desktop grid row.
+ // The account panel itself is stretched by CSS, so measure the natural
+ // end of its visible content instead of its stretched border box.
+ if(!creator||!items.length||typeof window.requestAnimationFrame!=='function'||typeof window.getComputedStyle!=='function')return p;
+ let disposed=false,frame=null,observer=null,lastKey='';
+ const number=v=>parseFloat(v)||0;
+ const bottomSpace=node=>{const css=window.getComputedStyle(node);return number(css.paddingBottom)+number(css.borderBottomWidth)};
+ function fit(){
+  frame=null;if(disposed||!p.isConnected||!creator.isConnected)return;
+  const pr=p.getBoundingClientRect(),cr=creator.getBoundingClientRect(),lr=list.getBoundingClientRect();
+  if(Math.abs(pr.top-cr.top)>3||cr.left<=pr.left||!lr.width){lastKey='';applyRanges(fallback());return}
+  const visible=Array.from(creator.children).map(n=>n.getBoundingClientRect()).filter(r=>r.height>0);
+  if(!visible.length){lastKey='';applyRanges(fallback());return}
+  const naturalHeight=Math.max(...visible.map(r=>r.bottom))-cr.top+bottomSpace(creator);
+  const available=Math.floor(naturalHeight-(lr.top-pr.top)-bottomSpace(p));
+  const width=lr.width,key=available+'|'+width.toFixed(2);
+  if(key===lastKey)return;lastKey=key;
+  // The off-flow, zero-height probe cannot enlarge the grid or scroll area.
+  const probe=E('div');probe.setAttribute('aria-hidden','true');probe.inert=true;
+  Object.assign(probe.style,{position:'absolute',left:'0',top:'0',width:width+'px',height:'0',overflow:'hidden',visibility:'hidden',pointerEvents:'none'});
+  const probeList=E('div','a-overview-form-bars'),probePager=E('div','a-pager a-overview-chart-pager');
+  for(const item of items)probeList.append(makeRow(item));
+  drawPager(probePager,0,Math.max(2,items.length),()=>{},()=>{});
+  probe.append(probeList,probePager);p.append(probe);
+  let next;
+  try{
+   const heights=Array.from(probeList.children).map(n=>n.getBoundingClientRect().height);
+   const gap=number(window.getComputedStyle(probeList).rowGap);
+   const ps=window.getComputedStyle(probePager),pagerHeight=probePager.getBoundingClientRect().height+number(ps.marginTop)+number(ps.marginBottom);
+   if(heights.every(h=>h>0))next=fitOverviewPages(heights,available,gap,pagerHeight);
+  }finally{probe.remove()}
+  if(next)applyRanges(next);
+ }
+ function schedule(){if(!disposed&&frame===null)frame=window.requestAnimationFrame(fit)}
+ if(typeof window.ResizeObserver==='function'){
+  observer=new window.ResizeObserver(schedule);observer.observe(p);observer.observe(p.querySelector('.a-head'));
+  observer.observe(creator);for(const child of creator.children)observer.observe(child);
+ }
+ window.addEventListener('resize',schedule);
+ document.fonts?.ready?.then(()=>{lastKey='';schedule()});
+ overviewFitCleanup=()=>{disposed=true;if(frame!==null)window.cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener('resize',schedule)};
+ schedule();return p;
+}
 function overviewPanels(rr){
  const byForm=new Map(),byCategory=new Map(),categoryByForm=new Map(scope.map(f=>[f.id,f.category]));for(const r of rr){byForm.set(r.form_id,(byForm.get(r.form_id)||0)+1);const cat=categoryByForm.get(r.form_id);if(cat)byCategory.set(cat,(byCategory.get(cat)||0)+1)}
  const trio=E('div','a-overview-trio a-span');if(profile.role!=='super_admin')trio.classList.add('a-overview-pair');
  const forms=scope.map(f=>({label:f.title,value:byForm.get(f.id)||0})).sort((a,b)=>b.value-a.value||a.label.localeCompare(b.label)),cats=[...new Set(scope.map(f=>f.category))].map(c=>({label:c,value:byCategory.get(c)||0}));
- const donut=chart(qzT('Kategori form'),qzT('Jumlah respons'),cats,'donut');donut.classList.add('a-overview-category');trio.append(donut,overviewResponsePanel(forms));if(profile.role==='super_admin')trio.append(creatorPanel(rr));return trio
+ const donut=chart(qzT('Kategori form'),qzT('Jumlah respons'),cats,'donut');donut.classList.add('a-overview-category');const creator=profile.role==='super_admin'?creatorPanel(rr):null;trio.append(donut,overviewResponsePanel(forms,creator));if(creator)trio.append(creator);return trio
 }
 function bentoRow(panels,weights){const row=E('div','a-bento-row a-span a-bento-'+panels.length);row.style.setProperty('--a-bento-columns',weights.map(w=>'minmax(0,'+w+'fr)').join(' '));row.append(...panels);return row}
 function attentionPanel(rr){const m=M.metrics(rr);if(!m.pending&&!m.cert)return null;const p=panel(qzT('Perlu perhatian'),qzT('Review dan sertifikat'));p.classList.add('a-attention-panel');const list=E('div','a-attention-list');if(m.pending){const a=E('div','a-attention-item'),i=E('span','a-attention-icon a-attention-review'),d=E('div','a-attention-text');i.append(svgIcon('review'));d.append(E('strong','',qzT('Review uraian')),E('span','quiet',M.fmt(m.pending)+qzT(' respons menunggu penilaian')));const href=new URL(urls('results',selected?.id),location.href);href.searchParams.set('review','pending_review');a.append(i,d,link('Review',href.href));list.append(a)}if(m.cert){const a=E('div','a-attention-item'),i=E('span','a-attention-icon a-attention-cert'),d=E('div','a-attention-text');i.append(svgIcon('award'));d.append(E('strong','',qzT('Sertifikat aktif')),E('span','quiet',qzT('Tidak termasuk dicabut')));a.append(i,d,E('strong','a-attention-number',M.fmt(m.cert)));list.append(a)}p.append(list);return p}
@@ -264,7 +344,7 @@ function surveyPanels(rr){
  if(dims.length)panels.push(bentoRow(dims.map(d=>chart(titleFor(d.id),metric==='outlet'?qzT('Outlet unik per kategori'):qzT('Jumlah respons'),M.group(rr,d.id,config,metric),d.chart,d.id,M.count(rr,config,metric))),dims.map(d=>d.chart==='donut'?1:2)));
  if(config.geo)panels.push(mapPanel(rr));return panels
 }
-function render(){if(map){map.remove();map=null}const root=$('a-content');root.replaceChildren();if(!scope.length){root.append(workspaceEmpty(forms.length?'filtered':'new'));return}const rr=M.filtered(rows,cross);if(isDash){root.append(kpis(rr));const grid=E('div','a-grid a-bento-grid');if(selected?.mode==='survey'){grid.append(...surveyPanels(rr))} else if(selected?.mode==='quiz'){const attention=attentionPanel(rr);grid.append(bentoRow(attention?[trend(rr),attention]:[trend(rr)],attention?[2,1]:[1]));const m=M.metrics(rr),passed=rr.filter(r=>r.passed===true&&r.review_status==='graded').length;grid.append(bentoRow([chart(qzT('Distribusi kelulusan'),qzT('Status respons kuis'),[{label:qzT('Lulus'),value:passed},{label:qzT('Tidak lulus'),value:m.graded-passed},{label:qzT('Menunggu review'),value:m.pending}],'donut'),chart(qzT('Distribusi nilai'),qzT('Persentase nilai final'),Array.from({length:5},(_,i)=>({label:i===4?'80–100':(i*20)+'–'+(i*20+19.99),value:rr.filter(r=>r.review_status==='graded'&&Math.min(4,Math.floor(Number(r.percentage)/20))===i).length}))),rank(rr)],[1,2,1]));const qa=panel(qzT('Analisis soal'),qzT('Jawaban benar otomatis; uraian menggunakan poin review.'));const scoredQuestions=questions.filter(x=>Number(x.points)>0);if(!scoredQuestions.length)empty(qa,qzT('Form ini belum memiliki soal berpoin.'),qzT('Belum ada soal bernilai'),'forms');else if(!m.graded)empty(qa,qzT('Analisis soal muncul setelah tersedia nilai final pada filter ini.'),qzT('Belum ada nilai final'),'grade');else for(const q of scoredQuestions){const n=rr.filter(r=>r.review_status==='graded').length;const val=q.type==='essay'?rr.filter(r=>r.review_status==='graded').reduce((a,r)=>a+Number(r.manual_scores?.[q.id]||0),0)/(n*Number(q.points)||1)*100:rr.filter(r=>r.review_status==='graded'&&M.correct(q,r,keys[q.id])).length/(n||1)*100;const row=E('div','a-chart-row');const tr=E('div','a-track'),fill=E('div','a-fill');fill.style.width=val+'%';tr.append(fill);row.append(E('span','',q.prompt),tr,E('span','a-value',n?M.fmt(val)+'%':'—'));qa.append(row)}qa.classList.add('a-span');grid.append(qa)}
+function render(){stopOverviewFit();if(map){map.remove();map=null}const root=$('a-content');root.replaceChildren();if(!scope.length){root.append(workspaceEmpty(forms.length?'filtered':'new'));if(isDash&&profile?.role==='super_admin')root.append(creatorPanel([]));return}const rr=M.filtered(rows,cross);if(isDash){root.append(kpis(rr));const grid=E('div','a-grid a-bento-grid');if(selected?.mode==='survey'){grid.append(...surveyPanels(rr))} else if(selected?.mode==='quiz'){const attention=attentionPanel(rr);grid.append(bentoRow(attention?[trend(rr),attention]:[trend(rr)],attention?[2,1]:[1]));const m=M.metrics(rr),passed=rr.filter(r=>r.passed===true&&r.review_status==='graded').length;grid.append(bentoRow([chart(qzT('Distribusi kelulusan'),qzT('Status respons kuis'),[{label:qzT('Lulus'),value:passed},{label:qzT('Tidak lulus'),value:m.graded-passed},{label:qzT('Menunggu review'),value:m.pending}],'donut'),chart(qzT('Distribusi nilai'),qzT('Persentase nilai final'),Array.from({length:5},(_,i)=>({label:i===4?'80–100':(i*20)+'–'+(i*20+19.99),value:rr.filter(r=>r.review_status==='graded'&&Math.min(4,Math.floor(Number(r.percentage)/20))===i).length}))),rank(rr)],[1,2,1]));const qa=panel(qzT('Analisis soal'),qzT('Jawaban benar otomatis; uraian menggunakan poin review.'));const scoredQuestions=questions.filter(x=>Number(x.points)>0);if(!scoredQuestions.length)empty(qa,qzT('Form ini belum memiliki soal berpoin.'),qzT('Belum ada soal bernilai'),'forms');else if(!m.graded)empty(qa,qzT('Analisis soal muncul setelah tersedia nilai final pada filter ini.'),qzT('Belum ada nilai final'),'grade');else for(const q of scoredQuestions){const n=rr.filter(r=>r.review_status==='graded').length;const val=q.type==='essay'?rr.filter(r=>r.review_status==='graded').reduce((a,r)=>a+Number(r.manual_scores?.[q.id]||0),0)/(n*Number(q.points)||1)*100:rr.filter(r=>r.review_status==='graded'&&M.correct(q,r,keys[q.id])).length/(n||1)*100;const row=E('div','a-chart-row');const tr=E('div','a-track'),fill=E('div','a-fill');fill.style.width=val+'%';tr.append(fill);row.append(E('span','',q.prompt),tr,E('span','a-value',n?M.fmt(val)+'%':'—'));qa.append(row)}qa.classList.add('a-span');grid.append(qa)}
  else {const attention=attentionPanel(rr);grid.append(bentoRow(attention?[trend(rr),attention]:[trend(rr)],attention?[2,1]:[1]),overviewPanels(rr),formList(rr))}
  root.append(grid)}else if(selected?.mode==='quiz'){root.append(kpis(rr),rank(rr))}
  if(Object.keys(cross).length){const chips=E('div','a-chips');for(const [id,v] of Object.entries(cross)){const b=E('button','a-chip',titleFor(id)+': '+v+' ×');b.onclick=()=>{delete cross[id];render()};chips.append(b)}chips.append(btn(qzT('Hapus filter grafik'),()=>{cross={};render()}));root.append(chips)}
